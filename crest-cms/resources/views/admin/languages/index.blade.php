@@ -4,6 +4,10 @@
 
 @section('content')
 <p class="muted intro">Add any language your visitors speak. When a language is switched to <strong>Shown</strong>, all the English content of the website (texts, treks, menus, buttons…) is translated into it with Google Translate first. After that, every time you save English anywhere in the admin, the changed content is translated into every <strong>shown</strong> language. Hidden languages are not translated; they are brought up to date when they are switched on again. English is the main language and cannot be removed. The chat assistant always stays in English.</p>
+@php $hasKey = \App\Support\Translator::ready(); @endphp
+@unless ($hasKey)
+  <p class="alert alert--warn">No Google Translate API key yet, so no language can be translated or shown on the website. You can add languages now; they stay hidden. Add the key in <a href="{{ route('admin.settings.edit', 'translate') }}">Settings → Google Translate</a>.</p>
+@endunless
 
 {{-- Add a language --}}
 <section class="form-card lang-add">
@@ -37,7 +41,7 @@
       <div class="field">
         <span class="field__label">Options</span>
         <label class="check check--inline"><input type="hidden" name="rtl" value="0" /><input type="checkbox" id="lang-rtl" name="rtl" value="1" @checked(old('rtl')) /> <span>Right-to-left script</span></label>
-        <label class="check check--inline"><input type="hidden" name="enabled" value="0" /><input type="checkbox" name="enabled" value="1" @checked(old('enabled', true)) /> <span>Translate now and show on the website</span></label>
+        <label class="check check--inline"><input type="hidden" name="enabled" value="0" /><input type="checkbox" name="enabled" value="1" @checked($hasKey && old('enabled', true)) @disabled(! $hasKey) /> <span>Translate now and show on the website @unless ($hasKey)<small class="muted">(needs the API key)</small>@endunless</span></label>
       </div>
     </div>
     <div class="form-card__actions"><button class="btn btn--primary" type="submit">@include('admin.partials.icon', ['name' => 'plus']) Add &amp; translate</button></div>
@@ -73,7 +77,11 @@
             </form>
           @else
             {{-- showing = translate all English content into it first, then show --}}
-            <button type="button" class="toggle" data-fill-lang="{{ $code }}" data-fill-name="{{ $l['name'] }}" title="Click to translate the website into {{ $l['name'] }} and show it"><i aria-hidden="true"></i>Hidden</button>
+            @if ($hasKey)
+              <button type="button" class="toggle" data-fill-lang="{{ $code }}" data-fill-name="{{ $l['name'] }}" title="Click to translate the website into {{ $l['name'] }} and show it"><i aria-hidden="true"></i>Hidden</button>
+            @else
+              <button type="button" class="toggle" disabled title="Add the Google Translate API key in Settings first"><i aria-hidden="true"></i>Hidden</button>
+            @endif
           @endif
         @endif
       </td>
@@ -92,7 +100,7 @@
   </tbody>
 </table>
 </div>
-<p class="help list-help">The website language switcher shows the languages marked <strong>Shown</strong>, in this order. Switching a language on translates the whole website into it first (keep the tab open until it finishes); switching it off just hides it. Every edit page shows a tab per language so you can check the translations; only English can be changed there. The Google Translate key is set in the <code>.env</code> file (<code>GOOGLE_TRANSLATE_API_KEY</code>).</p>
+<p class="help list-help">The website language switcher shows the languages marked <strong>Shown</strong>, in this order. Switching a language on translates the whole website into it first (keep the tab open until it finishes); switching it off just hides it. Every edit page shows a tab per language so you can check the translations; only English can be changed there. The Google Translate API key is set in <a href="{{ route('admin.settings.edit', 'translate') }}">Settings → Google Translate</a>.</p>
 
 <script>
   // Catalogue for auto-fill (code, names, direction)
@@ -128,7 +136,7 @@
     if (b) fillLanguage(b.dataset.fillLang, b.dataset.fillName, true);
   });
   @if (session('fill'))
-    window.addEventListener("load", () => fillLanguage(@json(session('fill')['code']), @json($languages[session('fill')['code']]['name'] ?? session('fill')['code']), @json((bool) session('fill')['show'])));
+    @if ($hasKey) window.addEventListener("load", () => fillLanguage(@json(session('fill')['code']), @json($languages[session('fill')['code']]['name'] ?? session('fill')['code']), @json((bool) session('fill')['show']))); @endif
   @endif
 </script>
 @endsection

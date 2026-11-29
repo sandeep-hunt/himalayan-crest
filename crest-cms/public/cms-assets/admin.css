@@ -449,3 +449,25 @@ input.is-auto:focus, textarea.is-auto:focus { box-shadow: none; }
 .is-viewing-translation .table--ui tbody:not(:has(.tr-pane)) { display: none !important; }
 .is-viewing-translation .top__actions,
 .is-viewing-translation .form-toc { display: none !important; }
+
+/* ---------- Chat Conversations ---------- */
+.side__badge { margin-left: auto; min-width: 20px; padding: 1px 7px; border-radius: 99px; background: var(--accent, #c0582c); color: #fff; font-size: 11.5px; font-weight: 700; text-align: center; }
+.chat-table tr.is-unread td { background: #fffaf3; }
+.chat-table tr.is-unread .strong { font-weight: 800; }
+.chat-new { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 99px; background: var(--accent, #c0582c); color: #fff; font-size: 11px; font-weight: 700; vertical-align: middle; }
+.chat-view { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 20px; align-items: start; }
+.chat-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 14px; margin: 0; font-size: 14.5px; }
+.chat-dl dt { color: var(--muted); }
+.chat-dl dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.chat-dl__wrap { font-weight: 400 !important; font-size: 13px; }
+.chat-visitor__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.transcript { display: flex; flex-direction: column; gap: 10px; max-height: 70vh; overflow-y: auto; padding: 4px 2px; }
+.transcript__day { align-self: center; margin: 8px 0 2px; padding: 2px 12px; border-radius: 99px; background: var(--paper); color: var(--muted); font-size: 12px; }
+.bubble { max-width: 78%; padding: 9px 13px; border-radius: 14px; font-size: 14.5px; line-height: 1.5; }
+.bubble--bot { align-self: flex-start; background: var(--paper, #f4f1ec); border-bottom-left-radius: 4px; }
+.bubble--visitor { align-self: flex-end; background: #13233a; color: #fff; border-bottom-right-radius: 4px; }
+.bubble__who { display: block; font-size: 11.5px; opacity: .7; margin-bottom: 3px; }
+.bubble__text { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .chat-view { grid-template-columns: 1fr; } .bubble { max-width: 92%; } }
+.alert--warn { margin: 0 0 18px; padding: 12px 14px; border-radius: 10px; background: #fff4e5; color: #8a5300; border: 1px solid #f3d3a4; font-size: 14px; }
+.alert--warn a { color: inherit; font-weight: 700; }

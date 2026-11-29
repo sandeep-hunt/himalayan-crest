@@ -801,3 +801,7 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 .msg__contact .btn--outline:hover, .msg__contact .btn--outline:focus-visible { background: var(--ink); color: var(--text); }
 .msg__contact .btn--primary:hover { color: var(--ink); }
 .msg__contact .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* chat header: phone number (tap to call) */
+.chat__phone { color: inherit; text-decoration: none; }
+.chat__phone:hover, .chat__phone:focus-visible { text-decoration: underline; color: #fff; }

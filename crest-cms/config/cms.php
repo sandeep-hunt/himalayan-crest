@@ -26,14 +26,16 @@ return [
     ],
     'fallback_locale' => 'en',
 
+    // Times shown in the admin (chat conversations) are in Nepal time
+    'timezone' => env('CMS_TIMEZONE', 'Asia/Kathmandu'),
+
     // Multi-language website: Languages page in the admin, language tabs on every edit page and the
     // language switcher on the website. Only English is edited; the other languages are translated
     // automatically with Google Translate (see 'translate'). CMS_MULTILINGUAL=false = English only.
     'multilingual' => (bool) env('CMS_MULTILINGUAL', true),
 
-    // Google Cloud Translation (v2). The key lives in .env (GOOGLE_TRANSLATE_API_KEY).
+    // Google Cloud Translation (v2). The API key is entered in Admin -> Settings -> Google Translate.
     'translate' => [
-        'key' => env('GOOGLE_TRANSLATE_API_KEY'),
         'endpoint' => 'https://translation.googleapis.com/language/translate/v2',
         'timeout' => 30,
     ],
@@ -520,6 +522,7 @@ return [
             'common.close' => 'Close button',
         ]],
         'chat_popup' => ['label' => 'Chat assistant (pop-up)', 'note' => 'The chat bubble in the corner. Its answers use the treks from [Treks](admin/content/treks), the dates from [Fixed Departures](admin/content/departures) and the questions from [FAQs](admin/content/faqs).', 'settings' => ['whatsapp', 'phone', 'phone2', 'email', 'office_hours', 'deposit', 'payments', 'offers', 'meeting', 'briefing', 'reporting', 'hotel', 'emergency', 'packing', 'fitness'], 'fields' => [], 'buttons' => [
+            'Visitor details (asked first)' => ['chat.ask_name', 'chat.ph_name', 'chat.bad_name', 'chat.ask_phone', 'chat.ph_phone', 'chat.bad_phone', 'chat.ask_email', 'chat.ph_email', 'chat.bad_email', 'chat.btn_skip', 'chat.details_thanks', 'chat.welcome_back', 'chat.team_callback'],
             'Chat window & greeting' => ['chat.launcher', 'chat.title', 'chat.status', 'chat.menu_aria', 'chat.close_aria', 'chat.placeholder', 'chat.send', 'chat.greeting_title', 'chat.greeting', 'chat.hello', 'chat.thanks', 'chat.not_understood'],
             'Main menu buttons' => ['chat.q_menu', 'chat.q_more', 'chat.btn_find', 'chat.btn_expeditions', 'chat.btn_availability', 'chat.btn_prices', 'chat.btn_packing', 'chat.btn_faqs', 'chat.btn_book', 'chat.btn_team', 'chat.btn_travel', 'chat.btn_safety', 'chat.btn_fitness', 'chat.btn_menu'],
             'Find a Trek (questions & answers)' => ['chat.q_level', 'chat.opt_easy', 'chat.opt_moderate', 'chat.opt_challenging', 'chat.opt_not_sure', 'chat.q_days', 'chat.opt_short', 'chat.opt_mid', 'chat.opt_long', 'chat.opt_flexible', 'chat.q_season', 'chat.opt_spring', 'chat.opt_autumn', 'chat.opt_winter', 'chat.opt_monsoon', 'chat.q_budget', 'chat.opt_bud_low', 'chat.opt_bud_mid', 'chat.opt_bud_high', 'chat.rec_picks', 'chat.rec_pick', 'chat.rec_relaxed', 'chat.w_budget', 'chat.w_duration', 'chat.w_difficulty', 'chat.w_and', 'chat.rec_monsoon', 'chat.btn_trek_details', 'chat.btn_start_again', 'chat.btn_ask_planner', 'chat.btn_find_me'],
@@ -564,6 +567,10 @@ return [
             ['name' => 'payment_methods', 'label' => 'Payment methods (badges)', 'type' => 'lines', 'help' => 'One per line, e.g. VISA, MASTERCARD, PAYPAL.'],
             ['name' => 'photo_credits', 'label' => 'Photo credits list', 'type' => 'lines', 'help' => 'One photo per line: Photo name | Photographer | Licence | https://link  e.g. "Ama Dablam | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/..."'],
             ['name' => 'associations', 'label' => '"Registered & associated with" badges', 'type' => 'lines', 'help' => 'One per line: Short name | Full name | https://website  e.g. "TAAN | Trekking Agencies\' Association of Nepal | https://www.taan.org.np/"'],
+        ]],
+        'translate' => ['label' => 'Google Translate', 'fields' => [
+            ['name' => 'google_translate_key', 'label' => 'Google Translate API key', 'type' => 'secret',
+             'help' => 'Needed before any language can be translated or shown (Languages page). Google Cloud Console -> enable "Cloud Translation API" -> Credentials -> Create API key. The key is stored encrypted and is never shown again; type a new one to replace it. It cannot be removed while other languages are shown on the website.'],
         ]],
         'seo' => ['label' => 'SEO', 'fields' => [
             ['name' => 'seo_title', 'label' => 'Browser tab / Google title', 'type' => 'text', 'tr' => true, 'help' => 'About 50-60 characters, e.g. "Crest Himalaya Treks & Expeditions | Sherpa-led Treks in Nepal".'],

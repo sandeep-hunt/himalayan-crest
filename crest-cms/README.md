@@ -43,7 +43,7 @@ Multi-language is **on** (`CMS_MULTILINGUAL=true`). Admin → **Languages** adds
 languages (about 100 are suggested; any ISO code works). **English is the main language and cannot be deleted.**
 
 Translation is automatic with the **Google Cloud Translation API (v2)**:
-- `.env`: `GOOGLE_TRANSLATE_API_KEY=...`
+- API key: only in Admin → **Settings → Google Translate** (stored encrypted, not in `.env`). Without a key no language can be translated or shown (server refuses with 422); the key cannot be removed while another language is shown.
 - Only changed English fields (or fields without a translation yet) are translated on save; the rest is kept.
 - Numbers, dates, weekdays, month names, `{placeholders}`, links and emails are never translated (native digits are converted back to 0-9).
 - **Switching a language on** (or adding it with "Translate now and show") translates all English content into it
@@ -56,6 +56,12 @@ Translation is automatic with the **Google Cloud Translation API (v2)**:
 - The website reads each language from the database (`/api/v1/site?lang=fr`); Google is never called per visitor.
 - The chat assistant is English only (chat texts, treks and FAQs in English on every language); `trek.currency` is not translated.
 - Deleting a language deletes its translations.
+
+### Chat conversations
+The website chat asks name (required), mobile (required) and email (optional, Skip) first, then stores the whole
+conversation: `POST /api/v1/chat/start` -> token, `POST /api/v1/chat/{token}/messages` (batched). Tables
+`chat_conversations` + `chat_messages`; Admin → **Chat Conversations** lists them (search, new badge, transcript,
+delete). Times are shown in `CMS_TIMEZONE` (default Asia/Kathmandu).
 
 ### Chat assistant (website)
 The assistant in the bottom-right corner runs in the visitor's browser, with **no AI service and no API key**.

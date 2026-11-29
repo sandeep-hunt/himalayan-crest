@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\ContentController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,4 +25,10 @@ Route::prefix('v1')->middleware('throttle:120,1')->group(function () {
     Route::get('guides/{slug}', [ContentController::class, 'guide']);
     Route::get('posts', [ContentController::class, 'posts']);
     Route::get('posts/{slug}', [ContentController::class, 'post']);
+});
+
+// Chat assistant conversations (stored for Admin -> Chat Conversations)
+Route::prefix('v1/chat')->group(function () {
+    Route::post('start', [ChatController::class, 'start'])->middleware('throttle:10,1');
+    Route::post('{token}/messages', [ChatController::class, 'messages'])->middleware('throttle:120,1')->whereUuid('token');
 });

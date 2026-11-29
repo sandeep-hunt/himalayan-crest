@@ -23,6 +23,9 @@ class TranslateController extends Controller
             'texts' => 'present|array|max:500',
             'texts.*' => 'nullable|string|max:60000',
         ]);
+        if (! Translator::ready()) {
+            return response()->json(['message' => Translator::NO_KEY], 422);
+        }
         @set_time_limit(300);
         try {
             $out = Translator::translate(array_map(fn ($t) => (string) $t, $data['texts']), $data['target']);

@@ -8,12 +8,16 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>@yield('title', 'Dashboard') · Crest Himalaya CMS</title>
   @include('admin.partials.favicon')
-  <link rel="stylesheet" href="{{ asset('cms-assets/admin.css') }}?v=19" />
+  <link rel="stylesheet" href="{{ asset('cms-assets/admin.css') }}?v=21" />
 </head>
 <body>
 @php
   $resources = config('cms.resources');
+  $newChats = \App\Models\ChatConversation::where('is_read', false)->count();
   $nav = [
+    'Enquiries' => [
+      ['label' => 'Chat Conversations', 'icon' => 'chat', 'url' => route('admin.chats.index'), 'active' => request()->routeIs('admin.chats.*'), 'badge' => $newChats ?: null],
+    ],
     'Homepage' => [
       ['label' => 'Homepage Sections', 'icon' => 'home', 'url' => route('admin.sections.index'), 'active' => request()->routeIs('admin.sections.*')],
     ],
@@ -39,7 +43,7 @@
       @foreach ($nav as $group => $links)
         <p class="side__group">{{ $group }}</p>
         @foreach ($links as $l)
-          <a href="{{ $l['url'] }}" class="{{ $l['active'] ? 'is-active' : '' }}">@include('admin.partials.icon', ['name' => $l['icon']]) {{ $l['label'] }}</a>
+          <a href="{{ $l['url'] }}" class="{{ $l['active'] ? 'is-active' : '' }}">@include('admin.partials.icon', ['name' => $l['icon']]) {{ $l['label'] }}@if (! empty($l['badge']))<span class="side__badge" title="New conversations">{{ $l['badge'] }}</span>@endif</a>
         @endforeach
       @endforeach
     </nav>

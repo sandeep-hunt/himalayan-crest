@@ -32,6 +32,15 @@ class SettingController extends Controller
         $request->validate(Fields::rules($def['fields'], 'settings'), [], Fields::attributeNames($def['fields'], 'settings'));
         $values = Fields::values($def['fields'], $request, 'settings', Settings::all(), 'settings');
 
+        // Removing the Google Translate key while other languages are shown would block every save
+        if ($group === 'translate' && array_key_exists('google_translate_key', $values) && empty($values['google_translate_key'])) {
+            $shown = array_filter(\App\Support\Locales::all(), fn ($l, $code) => $code !== 'en' && $l['enabled'], ARRAY_FILTER_USE_BOTH);
+            if ($shown) {
+                return back()->withErrors(['settings.google_translate_key' => 'The key cannot be removed while these languages are shown on the website: '
+                    .implode(', ', array_column($shown, 'name')).'. Hide them in Languages first.']);
+            }
+        }
+
         foreach ($values as $key => $value) {
             Settings::set($key, $value);
         }

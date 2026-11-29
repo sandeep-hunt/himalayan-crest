@@ -10,7 +10,7 @@ use Throwable;
 /**
  * English -> other language with the Google Cloud Translation API (v2).
  *
- * - The API key comes from .env (GOOGLE_TRANSLATE_API_KEY), see config('cms.translate').
+ * - The API key is entered in Admin -> Settings -> Google Translate (stored encrypted), see key().
  * - Every translation is remembered in the `translation_memory` table, so a text that did not
  *   change is never sent (or paid for) again.
  * - Text in {curly brackets} (e.g. {n}, {trek}) and web addresses are kept as they are.
@@ -21,6 +21,20 @@ class Translator
     private const MAX_ITEMS = 100;      // Google: up to 128 texts per request
 
     private const MAX_CHARS = 25000;    // and about 30k characters per request
+
+    /** The API key from Admin -> Settings -> Google Translate (stored encrypted). */
+    public static function key(): ?string
+    {
+        return Settings::secret('google_translate_key') ?: null;
+    }
+
+    /** True when a key is saved, i.e. languages can be translated. */
+    public static function ready(): bool
+    {
+        return self::key() !== null;
+    }
+
+    public const NO_KEY = 'No Google Translate API key yet. Add it in Settings → Google Translate first; until then no language can be translated.';
 
     /** Google's code for one of our language codes. */
     public static function googleCode(string $code): string
@@ -91,8 +105,9 @@ class Translator
     private static function callApi(array $todo, string $target): array
     {
         $cfg = config('cms.translate');
+        $cfg['key'] = self::key(); // Admin -> Settings -> Google Translate
         if (empty($cfg['key'])) {
-            throw new RuntimeException('The Google Translate API key is missing. Add GOOGLE_TRANSLATE_API_KEY to the .env file of the CMS.');
+            throw new RuntimeException(self::NO_KEY);
         }
 
         $result = [];

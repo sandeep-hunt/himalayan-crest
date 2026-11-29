@@ -6,7 +6,15 @@
 // language, the CMS also sends the English treks and FAQs for it (CHAT_DATA), and the chat.* texts are English.
 import { TREKS as SITE_TREKS, FAQS as SITE_FAQS, CHAT_DATA, CHAT_INFO as INFO } from "./data.js";
 import { fmt, upcoming } from "./treks.js";
-import { esc, img, t as tx } from "./cms.js";
+import { esc, img, t as tx, CMS, CMS_URL } from "./cms.js";
+
+// The visitor's details (asked first) and the conversation id, kept in this browser
+const VISITOR_KEY = "crest-chat-visitor";
+const loadVisitor = () => { try { return JSON.parse(localStorage.getItem(VISITOR_KEY) || "null"); } catch { return null; } };
+const saveVisitor = (v) => { try { localStorage.setItem(VISITOR_KEY, JSON.stringify(v)); } catch {} };
+const NAME_RE = /\p{L}/u;
+const PHONE_RE = /^\+?[0-9][0-9\s\-()]{5,24}$/;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 // C(key, englishDefault, vars) -> the CMS text for "chat.<key>", else the English default
 const C = (key, def, vars) => tx("chat." + key, def, vars);
@@ -45,7 +53,9 @@ export function initChat(api) {
     <section class="chat" id="chat" lang="en" dir="ltr" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
       <header class="chat__head">
         <svg class="chat__mark" viewBox="0 0 100 110" aria-hidden="true"><use href="#logo-mark" /></svg>
-        <div><h2 id="chat-title">${H("title", "Crest Himalaya Assistant")}</h2><p><i aria-hidden="true"></i>${H("status", "Online · Here to help")}</p></div>
+        <div><h2 id="chat-title">${H("title", "Crest Himalaya Assistant")}</h2><p><i aria-hidden="true"></i>${INFO.phone
+          ? `<a class="chat__phone" href="tel:${esc(String(INFO.phone).replace(/[^0-9+]/g, ""))}">${H("status", "Online · {phone}", { phone: INFO.phone })}</a>`
+          : H("status", "Online · {phone}", { phone: "" }).replace(/\s*·\s*$/, "")}</p></div>
         <button class="chat__icon-btn" data-chat-act="menu" aria-label="${H("menu_aria", "Main menu")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
         <button class="chat__icon-btn" id="chat-close" aria-label="${H("close_aria", "Close assistant")}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
       </header>
@@ -62,9 +72,50 @@ export function initChat(api) {
   let started = false, find = {}, lastTrek = null;
   const history = []; // short transcript for the hand-off to a human
 
+  // ---------- conversation log (stored in Admin -> Chat Conversations) ----------
+  let visitor = loadVisitor();       // { name, phone, email, token }
+  let stage = visitor?.name && visitor?.phone ? "done" : "name"; // name -> phone -> email -> done
+  let pendingTopic = null;
+  const queue = [];
+  let flushTimer = null, starting = null;
+  const toText = (html) => {
+    const d = document.createElement("div");
+    d.innerHTML = html.replace(/<\/(p|li|div|h\d)>|<br\s*\/?>/gi, "$&\n");
+    return d.textContent.replace(/[ \t]+/g, " ").replace(/\n\s*/g, "\n").trim();
+  };
+  function record(from, text) {
+    if (!text) return;
+    queue.push({ from, text: text.slice(0, 5000), at: new Date().toISOString() });
+    clearTimeout(flushTimer);
+    flushTimer = setTimeout(flush, 800);
+  }
+  async function startConversation() {
+    if (!CMS_URL || !visitor || visitor.token) return;
+    starting ??= fetch(`${CMS_URL}/api/v1/chat/start`, {
+      method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ name: visitor.name, phone: visitor.phone, email: visitor.email || null, locale: CMS.locale || "en", page: location.href.slice(0, 500) }),
+    }).then((r) => (r.ok ? r.json() : null)).then((d) => { if (d?.token) { visitor.token = d.token; saveVisitor(visitor); } }).catch(() => {}).finally(() => { starting = null; });
+    return starting;
+  }
+  async function flush(keepalive = false) {
+    if (!CMS_URL || !queue.length || stage !== "done") return; // the intake is sent once the details are complete
+    if (!visitor.token) { await startConversation(); if (!visitor.token) return; }
+    const batch = queue.splice(0, 50);
+    try {
+      const r = await fetch(`${CMS_URL}/api/v1/chat/${visitor.token}/messages`, {
+        method: "POST", keepalive, headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify({ messages: batch }),
+      });
+      if (r.status === 404) { visitor.token = null; saveVisitor(visitor); queue.unshift(...batch); return; } // conversation deleted: start a new one
+      if (!r.ok) throw new Error();
+      if (queue.length) flush(keepalive);
+    } catch { queue.unshift(...batch); }
+  }
+  addEventListener("pagehide", () => flush(true));
+
   // ---------- rendering ----------
   const scroll = () => { log.scrollTop = log.scrollHeight; };
   function user(text) {
+    record("visitor", text);
     history.push("Me: " + text);
     log.insertAdjacentHTML("beforeend", `<div class="msg msg--user">${esc(text)}</div>`);
     scroll();
@@ -77,6 +128,7 @@ export function initChat(api) {
     return typing;
   }
   function botNow(html, chips = []) {
+    record("bot", toText(html) + (chips.length ? `\n[Buttons: ${chips.map(([, l]) => l).join(" | ")}]` : ""));
     history.push("Assistant: " + html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140));
     log.insertAdjacentHTML("beforeend", `<div class="msg msg--bot">${html}</div>${chips.length ? `<div class="chips-row">${chips.map(([a, l]) => `<button class="chip-btn" data-chat-act="${esc(a)}">${esc(l)}</button>`).join("")}</div>` : ""}`);
     scroll();
@@ -99,9 +151,46 @@ export function initChat(api) {
       <span>${H("card_from", "From")} <b>${esc(tx("trek.currency", "USD"))} ${fmt(x.price)}</b>${next ? ` · ${H("card_next", "next {date}", { date: fmtDate(next.date, { day: "numeric", month: "short" }) })}` : ""}</span></div></div>`;
   }
 
+  // ---------- visitor details, asked before anything else ----------
+  const ask = {
+    name: () => { input.placeholder = C("ph_name", "Your name"); input.inputMode = "text"; return bot(H("ask_name", "Before we start, may I have your name?")); },
+    phone: () => { input.placeholder = C("ph_phone", "Your mobile number"); input.inputMode = "tel"; return bot(H("ask_phone", "Thanks, {name}! What is your mobile number? (with country code, e.g. +977 98XXXXXXXX)", { name: visitor.name })); },
+    email: () => { input.placeholder = C("ph_email", "Your email ID (optional)"); input.inputMode = "email"; return bot(H("ask_email", "And your email ID? This is optional. Type it, or press Skip."), [["skip-email", C("btn_skip", "Skip")]]); },
+  };
+  function intake(text) {
+    if (stage === "name") {
+      const name = text.replace(/\s+/g, " ").trim();
+      if (name.length < 2 || name.length > 80 || !NAME_RE.test(name)) return bot(H("bad_name", "Please type your name (at least 2 letters)."));
+      visitor = { name }; stage = "phone"; return ask.phone();
+    }
+    if (stage === "phone") {
+      const digits = text.replace(/\D/g, "");
+      if (!PHONE_RE.test(text.trim()) || digits.length < 7 || digits.length > 15) return bot(H("bad_phone", "That does not look like a mobile number. Please type it with digits only, e.g. +977 9812345678."));
+      visitor.phone = text.trim(); stage = "email"; return ask.email();
+    }
+    if (stage === "email") {
+      if (!EMAIL_RE.test(text.trim()) || text.length > 150) {
+        log.querySelectorAll('[data-chat-act="skip-email"]').forEach((b) => (b.disabled = true)); // only the newest Skip stays active
+        return bot(H("bad_email", "That does not look like an email ID. Please check it, or press Skip."), [["skip-email", C("btn_skip", "Skip")]]);
+      }
+      visitor.email = text.trim(); return finishIntake();
+    }
+  }
+  function finishIntake() {
+    stage = "done";
+    saveVisitor(visitor);
+    input.placeholder = C("placeholder", "Type your message..."); input.inputMode = "text";
+    log.querySelectorAll('[data-chat-act="skip-email"]').forEach((b) => (b.disabled = true));
+    startConversation().then(() => flush());
+    bot(`${p("details_thanks", "Thank you, {name}! Our team will get back to you soon on {phone}.", { name: visitor.name, phone: visitor.phone })}${p("greeting", "I'm your virtual trekking assistant. I can find a trek for you, check dates and prices, or help you book. How can I help today?")}`, pendingTopic ? [] : MAIN);
+    if (pendingTopic) { const t = pendingTopic; pendingTopic = null; setTimeout(() => act(t), REDUCED ? 0 : 450); }
+  }
+
   // ---------- actions ----------
   function act(a) {
     const [k, v] = a.split(":");
+    if (k === "skip-email" && stage === "email") return finishIntake();
+    if (stage !== "done") { if (k !== "skip-email") pendingTopic = a === "menu" ? pendingTopic : a; return ask[stage](); } // details first
     switch (k) {
       case "menu": return bot(H("q_menu", "What can I help you with?"), [...MAIN, ...MORE]);
       case "more": return bot(H("q_more", "Here's more I can help with:"), [...MORE, ...back]);
@@ -121,7 +210,7 @@ export function initChat(api) {
       // 4. availability
       case "availability": return bot(H("q_dates", "Which trek would you like dates for?"), [["dates:all", C("btn_all_dates", "All upcoming dates")], ...trekChips(undefined, "dates")]);
       case "dates": return dates(v === "all" ? null : v);
-      case "dep": { const [id, date] = v.split("@"); close(); api.prefill(id, date.slice(0, 7), "Join a group"); return; }
+      case "dep": { const [id, date] = v.split("@"); record("bot", `[Opened the booking form: ${trekById(id)?.name || id}, group departure ${date}]`); close(); api.prefill(id, date.slice(0, 7), "Join a group"); return; }
 
       // 5. pricing
       case "prices": return prices();
@@ -132,7 +221,7 @@ export function initChat(api) {
 
       // 7. booking
       case "book": return v ? bookTrek(trekById(v)) : bot(`${p("book_intro", "Booking takes three steps:")}<ol class="msg__list"><li>${H("book_step1", "Tell us your trek, dates and group size.")}</li><li>${H("book_step2", "We confirm availability and price within 24 hours.")}</li><li>${esc(INFO.deposit)}</li></ol>${p("book_which", "Which trek would you like to book?")}`, [["form:", C("btn_not_sure_help", "Not sure yet, help me")], ...trekChips(undefined, "book")]);
-      case "form": close(); api.prefill(v || "", null, null); return;
+      case "form": record("bot", `[Opened the booking form${v ? ": " + (trekById(v)?.name || v) : ""}]`); close(); api.prefill(v || "", null, null); return;
 
       // 8. FAQs
       case "faqs": case "faq-pick": return bot(H("q_faq", "Pick a question:"), [...FAQS.map((f, i) => [`faq:${i}`, f.q]), ...back]);
@@ -185,14 +274,14 @@ export function initChat(api) {
   function bookTrek(x) {
     if (!x) return act("book");
     const deps = upcoming(x.id).slice(0, 3);
-    bot(`${p("great_choice", "Great choice: {trek}, from USD {price}.", { trek: x.name, price: fmt(x.price) })}<p>${deps.length ? H("book_has_dates", "Join a group date below, or open the booking form to choose your own dates.") : H("book_private", "It runs privately on any date. Open the booking form to choose yours.")} ${esc(INFO.deposit)}</p>`,
+    bot(`${p("great_choice", "Great choice: {trek}, from USD {price}.", { trek: x.name, price: fmt(x.price) })}<p>${deps.length ? H("book_has_dates", "Join a group date below, or open the booking form to choose your own dates.") : H("book_private", "It runs privately on any date. Open the booking form to choose yours.")} ${esc(INFO.deposit)}</p>${p("team_callback", "Our team will get back to you soon.")}`,
       [...deps.map((d) => [`dep:${x.id}@${d.date}`, C("btn_join", "Join {date}", { date: fmtDate(d.date, { day: "numeric", month: "short" }) })]), [`form:${x.id}`, C("btn_open_form", "Open booking form")], ["team", C("btn_wa_book", "Book on WhatsApp")], ...back]);
   }
 
   function team() {
     const asked = history.filter((h) => h.startsWith("Me: ")).slice(-5).map((h) => "- " + h.slice(4));
     const msg = C("wa_message", "Namaste Crest Himalaya, I was chatting with your website assistant.") + (asked.length ? `\n\n${C("wa_asked", "What I asked about:")}\n` + asked.join("\n") : "");
-    bot(`<p>${H("team_intro", "Our trek planners are happy to help.")} ${esc(INFO.hours)}</p>
+    bot(`<p>${H("team_intro", "Our trek planners are happy to help.")} ${esc(INFO.hours)}</p>${p("team_callback", "Our team will get back to you soon.")}
       <div class="msg__contact">
         <a class="btn btn--primary" href="https://wa.me/${esc(INFO.whatsapp)}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${H("btn_wa", "WhatsApp the team")}</a>
         <a class="btn btn--outline" href="mailto:${esc(INFO.email)}?subject=${encodeURIComponent(C("email_subject", "Question from the website"))}&body=${encodeURIComponent(msg)}">${H("btn_email", "Email us")}</a>
@@ -283,8 +372,17 @@ export function initChat(api) {
     box.hidden = false; launch.setAttribute("aria-expanded", "true"); document.body.classList.add("chat-open");
     if (!started) {
       started = true;
-      bot(`<p><b>${H("greeting_title", "Namaste! 👋")}</b></p>${p("greeting", "I'm your virtual trekking assistant. I can find a trek for you, check dates and prices, or help you book. How can I help today?")}`, topic ? [] : MAIN);
-    } else if (!topic && !log.lastElementChild?.querySelector?.(".chip-btn:not(:disabled)")) act("menu"); // returning visitor: offer the menu again
+      if (stage === "done") {
+        // returning visitor: details already given
+        bot(`<p><b>${H("greeting_title", "Namaste! 👋")}</b> ${H("welcome_back", "Welcome back, {name}!", { name: visitor.name })}</p>${p("greeting", "I'm your virtual trekking assistant. I can find a trek for you, check dates and prices, or help you book. How can I help today?")}`, topic ? [] : MAIN);
+      } else {
+        if (topic) pendingTopic = topic;
+        botNow(`<p><b>${H("greeting_title", "Namaste! 👋")}</b></p>`);
+        ask.name();
+        topic = null;
+      }
+    } else if (stage !== "done") { if (topic) pendingTopic = topic; topic = null; }
+    else if (!topic && !log.lastElementChild?.querySelector?.(".chip-btn:not(:disabled)")) act("menu"); // offer the menu again
     if (topic) setTimeout(() => act(topic), REDUCED ? 0 : 450);
     setTimeout(() => input.focus({ preventScroll: true }), 60);
   }
@@ -305,6 +403,7 @@ export function initChat(api) {
     if (!text) return;
     input.value = "";
     user(text);
+    if (stage !== "done") return intake(text);
     understand(text);
   });
   // stop the page's smooth scroll from hijacking wheel events inside the chat

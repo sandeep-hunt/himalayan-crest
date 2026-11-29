@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\ChatConversationController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LanguageController;
 use App\Http\Controllers\Admin\ProfileController;
@@ -25,6 +26,11 @@ Route::prefix('admin')->group(function () {
     Route::middleware(['auth', EnsureFixedAdmin::class])->name('admin.')->group(function () {
         Route::post('logout', [AuthController::class, 'logout'])->name('logout');
         Route::get('/', DashboardController::class)->name('dashboard');
+
+        // Website chat assistant conversations (visitor details + every message)
+        Route::get('chats', [ChatConversationController::class, 'index'])->name('chats.index');
+        Route::get('chats/{chat}', [ChatConversationController::class, 'show'])->name('chats.show')->whereNumber('chat');
+        Route::delete('chats/{chat}', [ChatConversationController::class, 'destroy'])->name('chats.destroy')->whereNumber('chat');
 
         Route::get('sections', [SectionController::class, 'index'])->name('sections.index');
         Route::get('sections/{key}', [SectionController::class, 'edit'])->name('sections.edit');

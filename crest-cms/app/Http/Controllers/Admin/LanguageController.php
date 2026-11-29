@@ -7,6 +7,7 @@ use App\Models\UiString;
 use App\Support\ContentCache;
 use App\Support\ContentTranslator;
 use App\Support\Locales;
+use App\Support\Translator;
 use RuntimeException;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -69,7 +70,10 @@ class LanguageController extends Controller
         Locales::save($list);
 
         // "Show on the website": translate all English content into it now (progress popup), then show it.
-        // Otherwise it is added hidden and translated when it is switched on.
+        // Otherwise (or without an API key) it is added hidden and translated when it is switched on.
+        if (! Translator::ready()) {
+            return redirect()->route('admin.languages.index')->with('success', "{$data['name']} was added (hidden). Add the Google Translate API key in Settings → Google Translate, then switch it on to translate and show it.");
+        }
         if (! $request->boolean('enabled')) {
             return redirect()->route('admin.languages.index')->with('success', "{$data['name']} was added (hidden). Switch it on to translate the website into {$data['name']} and show it.");
         }
@@ -84,6 +88,9 @@ class LanguageController extends Controller
     {
         $list = Locales::all();
         abort_unless(isset($list[$code]) && $code !== 'en', 404);
+        if (! Translator::ready()) {
+            return response()->json(['message' => Translator::NO_KEY], 422);
+        }
         $step = (string) $request->input('step');
         abort_unless(in_array($step, ContentTranslator::steps(), true), 422);
         @set_time_limit(300);
@@ -101,6 +108,7 @@ class LanguageController extends Controller
     {
         $list = Locales::all();
         abort_unless(isset($list[$code]) && $code !== 'en', 404);
+        abort_unless(Translator::ready(), 422, Translator::NO_KEY);
         $list[$code]['translated'] = true;
         if ($request->boolean('show')) {
             $list[$code]['enabled'] = true;
