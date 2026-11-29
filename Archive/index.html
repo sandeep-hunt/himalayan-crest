@@ -15,6 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Gelasio:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <!-- the loading screen covers the page from the very first paint (before the stylesheet arrives) -->
+  <style>.loader{position:fixed;inset:0;z-index:200;background:#f2efea}.loader.is-static{display:none}</style>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,8 +29,16 @@
   </svg>
 
   <div class="loader" aria-hidden="true">
-    <svg class="loader__mark" viewBox="0 0 100 110"><use href="#logo-mark" /></svg>
-    <span class="loader__word" data-brand-name>CREST HIMALAYA</span>
+    <div class="loader__mist"><i></i><i></i></div>
+    <div class="loader__inner">
+      <svg class="loader__mark" viewBox="0 0 100 110">
+        <path d="M50 5 91 13v49q0 8-6 13L50 104 15 75q-6-5-6-13V13z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round" />
+        <path d="M17 74 34 50l4 8 12-26 10 18 6-8 18 32-8-6-4 6-6-12-4 8-6-12-4 14-4-14-4 12-6-8-8 10-4-6z" fill="var(--peak, #DCD3C4)" />
+      </svg>
+      <span class="loader__word" data-brand-name>CREST HIMALAYA</span>
+      <span class="loader__bar"><i></i></span>
+    </div>
+    <div class="loader__fringe"><div></div></div>
   </div>
 
   <header class="nav" id="nav">
@@ -131,10 +141,10 @@
     <!-- 5a. WHY CHOOSE US: Why Crest Himalaya? (content from Figma) -->
     <section class="why" id="why">
       <div class="wrap">
-        <p class="eyebrow" data-s="why.eyebrow">Why choose us</p>
+        <p class="eyebrow eyebrow--dark" data-s="why.eyebrow">Why choose us</p>
         <div class="why__head">
-          <h2 class="h2 h2--light"><span data-s="why.title">Why</span> <em data-s="why.title_em">Crest Himalaya?</em></h2>
-          <p class="lede lede--light" data-s="why.lede">Nepal is not simply our destination. It is where our journeys begin. We combine local mountain knowledge, experienced professionals and thoughtful planning to create Himalayan experiences that are safe, authentic and deeply personal.</p>
+          <h2 class="h2"><span data-s="why.title">Why</span> <em data-s="why.title_em">Crest Himalaya?</em></h2>
+          <p class="lede" data-s="why.lede">Nepal is not simply our destination. It is where our journeys begin. We combine local mountain knowledge, experienced professionals and thoughtful planning to create Himalayan experiences that are safe, authentic and deeply personal.</p>
         </div>
         <div class="bento" id="why-bento">
           <article class="bento__item bento__item--photo" style="background-image:url('img/yaks-ama-dablam.jpg')">
@@ -290,11 +300,11 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow" data-s="videos.eyebrow">Videos &amp; reels</p>
-            <h2 class="h2 h2--light" data-s="videos.title">See the trail before you walk it.</h2>
+            <p class="eyebrow eyebrow--dark" data-s="videos.eyebrow">Videos &amp; reels</p>
+            <h2 class="h2" data-s="videos.title">See the trail before you walk it.</h2>
           </div>
           <!-- PLACEHOLDER LINK: confirm the YouTube channel URL -->
-          <a href="https://www.youtube.com/@cresthimalaya" class="btn btn--ghost" id="link-youtube" target="_blank" rel="noopener"><span data-i18n="videos.youtube">Visit our YouTube</span> <span aria-hidden="true">↗</span></a>
+          <a href="https://www.youtube.com/@cresthimalaya" class="btn btn--outline" id="link-youtube" target="_blank" rel="noopener"><span data-i18n="videos.youtube">Visit our YouTube</span> <span aria-hidden="true">↗</span></a>
         </div>
         <div class="videos__grid" id="video-grid"></div>
         <h3 class="videos__sub" data-i18n="videos.reels">Reels</h3>

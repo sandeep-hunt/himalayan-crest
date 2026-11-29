@@ -26,7 +26,7 @@
 html { -webkit-text-size-adjust: 100%; }
 html, body { overflow-x: hidden; overflow-x: clip; }
 body {
-  margin: 0; background: var(--bg); color: var(--text);
+  margin: 0; background: var(--paper); color: var(--text);
   font: 400 17px/1.6 var(--font); -webkit-font-smoothing: antialiased;
 }
 img { max-width: 100%; display: block; }
@@ -86,15 +86,35 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ---------- loader ---------- */
+/* light screen in the page colour; when the site is ready it lifts away like a cloud bank (motion.js),
+   trailing a cloud edge over the mountain photo */
 .loader {
-  position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-content: center;
-  justify-items: center; gap: 1.2rem; transition: opacity .8s var(--ease), visibility .8s;
+  position: fixed; inset: 0; z-index: 200; background: var(--paper); display: grid; place-content: center;
+  will-change: transform;
 }
-.loader__mark { width: 64px; color: var(--paper); --peak: var(--stone); }
-.loader__mark path:first-child { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 1.1s var(--ease) forwards; }
-.loader__mark path:last-child { opacity: 0; animation: fade .6s .7s forwards; }
-.loader__word { font: 500 13px var(--font-label); letter-spacing: .4em; color: var(--muted); opacity: 0; animation: fade .6s .9s forwards; }
-body.loaded .loader { opacity: 0; visibility: hidden; }
+.loader__inner { display: grid; justify-items: center; gap: 1rem; }
+.loader__mark { width: 74px; color: var(--ink); --peak: var(--accent); overflow: visible; }
+.loader__mark path:first-child { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 1.3s var(--ease) .1s forwards; }
+.loader__mark path:last-child { opacity: 0; transform: translateY(10px); transform-box: fill-box; animation: peakUp .9s var(--ease) .75s forwards; }
+.loader__word { font: 500 14px var(--font-label); letter-spacing: 1.1em; margin-right: -.45em; color: var(--ink); opacity: 0; animation: wordIn 1.4s var(--ease) .55s forwards; }
+.loader__bar { position: relative; width: 132px; height: 1px; margin-top: .9rem; background: rgba(13, 27, 42, .12); overflow: hidden; }
+.loader__bar i { position: absolute; inset: 0; background: var(--accent); transform: scaleX(0); transform-origin: left; animation: barLoad 2s cubic-bezier(.2, .7, .3, 1) .3s forwards; }
+.loader__fringe { position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: clamp(150px, 22vw, 320px); pointer-events: none; overflow: hidden; }
+.loader__fringe div { position: absolute; inset: 0; transform: scaleY(-1); background: url("/img/clouds/cloud-band-1.webp") repeat-x left bottom / auto 100%; }
+.loader.is-static { display: none; }
+.loader__inner { position: relative; z-index: 1; }
+/* mist drifting in from both sides behind the logo; it parts when the screen lifts (motion.js) */
+.loader__mist { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.loader__mist i { position: absolute; top: 50%; width: min(1100px, 95vw); aspect-ratio: 1600 / 420; background: center / 100% 100% no-repeat; opacity: 0; }
+.loader__mist i:first-child { left: 50%; margin-top: -10%; background-image: url("/img/clouds/cloud-puff-1.webp"); animation: mistInL 2.6s var(--ease) .1s forwards; }
+.loader__mist i:last-child { right: 50%; margin-top: 2%; background-image: url("/img/clouds/cloud-puff-2.webp"); animation: mistInR 2.8s var(--ease) .25s forwards; }
+@keyframes mistInL { from { opacity: 0; transform: translate3d(30%, 0, 0); } to { opacity: .85; transform: translate3d(-58%, 0, 0); } }
+@keyframes mistInR { from { opacity: 0; transform: translate3d(-30%, 0, 0); } to { opacity: .75; transform: translate3d(54%, 0, 0); } }
+
+
+@keyframes wordIn { from { opacity: 0; letter-spacing: 1.1em; filter: blur(6px); } to { opacity: 1; letter-spacing: .45em; filter: blur(0); } }
+@keyframes peakUp { to { opacity: 1; transform: none; } }
+@keyframes barLoad { to { transform: scaleX(.86); } }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade { to { opacity: 1; } }
 
@@ -182,12 +202,11 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
 .hero__values {
   position: absolute; left: 0; right: 0; bottom: 0; height: var(--values-h); margin: 0; padding: 0 var(--gutter); list-style: none;
   display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
-  background: linear-gradient(180deg, rgba(13, 27, 42, .55), rgba(13, 27, 42, .85)); border-top: 1px solid var(--line);
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  z-index: 5;
 }
-.hero__values li { display: grid; justify-items: center; gap: .6rem; text-align: center; font: 500 15px/1.3 var(--font); color: var(--text); }
+.hero__values li { display: grid; justify-items: center; gap: .6rem; text-align: center; font: 500 15px/1.3 var(--font); color: var(--ink); }
 .hero__values svg { width: 30px; height: 30px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.hero__controls { position: absolute; left: var(--gutter); bottom: calc(var(--values-h) + 1.6rem); display: flex; align-items: center; gap: 1rem; }
+.hero__controls { position: absolute; z-index: 5; left: var(--gutter); bottom: calc(var(--values-h) + 9rem); display: flex; align-items: center; gap: 1rem; }
 .hero__dots { display: flex; gap: .5rem; }
 .hero__dots button { width: 44px; height: 24px; border: 0; padding: 0; background: none; display: grid; align-items: center; }
 .hero__dots i { display: block; height: 2px; background: rgba(247, 245, 241, .35); border-radius: 2px; position: relative; overflow: hidden; }
@@ -200,12 +219,12 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
 .hero__pause svg { width: 14px; height: 14px; fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
 .hero__pause[aria-pressed="true"] .i-play { display: inline; fill: var(--text); }
-.hero__caption { position: absolute; right: var(--gutter); bottom: calc(var(--values-h) + 1.6rem); margin: 0; display: flex; align-items: center; gap: .5rem; font: 500 11px var(--font-label); letter-spacing: .22em; text-transform: uppercase; color: rgba(247, 245, 241, .85); text-shadow: var(--tshadow); }
+.hero__caption { position: absolute; z-index: 5; right: var(--gutter); bottom: calc(var(--values-h) + 9rem); margin: 0; display: flex; align-items: center; gap: .5rem; font: 500 11px var(--font-label); letter-spacing: .22em; text-transform: uppercase; color: rgba(247, 245, 241, .85); text-shadow: var(--tshadow); }
 .hero__caption svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 
 /* ---------- 2. find your next adventure ---------- */
-.section--light { background: var(--paper); color: var(--ink); }
-.section--paper { background: var(--paper-2); color: var(--ink); }
+/* every content section sits on the same page colour (body); photo sections melt into it with clouds */
+.section--light, .section--paper { background: transparent; color: var(--ink); }
 .find { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
 .find__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.6rem; }
 .cat {
@@ -275,7 +294,7 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
 .craft__stat span { font: 500 11px var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: var(--stone); }
 
 /* ---------- 6. why ---------- */
-.why { background: var(--bg); padding: clamp(5rem, 10vw, 9rem) 0; }
+.why { position: relative; color: var(--ink); padding: clamp(5rem, 10vw, 9rem) 0; }
 .why__head { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
 .why__head .lede { margin-bottom: 1.4rem; }
 .bento__n { font: 500 11px var(--font-label); letter-spacing: .24em; color: var(--accent); }
@@ -283,14 +302,15 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
 .bento__sign { font: 500 11px var(--font-label) !important; letter-spacing: .24em; text-transform: uppercase; color: var(--accent) !important; margin-top: .4rem !important; }
 .bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(230px, auto); gap: 1rem; margin-top: 2.5rem; }
 .bento__item {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.8rem;
-  display: flex; flex-direction: column; gap: .6rem; transition: transform .5s var(--ease), border-color .5s;
+  background: #fff; border: 1px solid var(--line-dark); border-radius: var(--radius); padding: 1.8rem;
+  display: flex; flex-direction: column; gap: .6rem; transition: transform .5s var(--ease), border-color .5s, box-shadow .5s var(--ease);
+  box-shadow: 0 24px 50px -38px rgba(13, 27, 42, .45);
 }
 .bento__item:hover { transform: translateY(-4px); border-color: rgba(var(--accent-rgb), .45); }
 .bento__item h3 { font: 400 1.35rem/1.2 var(--font-head); margin: auto 0 0; }
 .bento__item .bento__n + h3 { margin-top: auto; }
-.bento__item p { margin: 0; color: var(--muted); font-size: 15px; }
-.bento__item--photo { grid-column: span 2; grid-row: span 2; background: center / cover no-repeat; padding: 0; overflow: hidden; position: relative; }
+.bento__item p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+.bento__item--photo { grid-column: span 2; grid-row: span 2; background: center / cover no-repeat; padding: 0; overflow: hidden; position: relative; color: var(--text); border: 0; }
 .bento__overlay { margin-top: auto; padding: 2.2rem; background: linear-gradient(transparent 40%, rgba(8, 18, 29, .9) 88%); height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
 .bento__overlay h3 { font-size: clamp(1.6rem, 2.4vw, 2.2rem); margin: 0 0 .6rem; }
 .bento__overlay p { color: rgba(247, 245, 241, .82); max-width: 28em; }
@@ -361,12 +381,12 @@ body.loaded .loader { opacity: 0; visibility: hidden; }
 .post:hover .post__more span { transform: translateX(4px); }
 
 /* ---------- 9. videos & reels ---------- */
-.videos { background: var(--bg); padding: clamp(5rem, 10vw, 8rem) 0; }
+.videos { position: relative; color: var(--ink); padding: clamp(5rem, 10vw, 8rem) 0; }
 .videos__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
-.videos__sub { font: 500 11px var(--font-label); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 2.6rem 0 1rem; }
+.videos__sub { font: 500 11px var(--font-label); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-muted); margin: 2.6rem 0 1rem; }
 .reels { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4rem) / 5); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .reels::-webkit-scrollbar { display: none; }
-.vid { position: relative; display: block; border-radius: 14px; overflow: hidden; text-decoration: none; scroll-snap-align: start; background: var(--surface); }
+.vid { position: relative; display: block; border-radius: 14px; overflow: hidden; text-decoration: none; scroll-snap-align: start; background: var(--surface); color: var(--text); }
 .vid--wide { aspect-ratio: 16 / 9; }
 .vid--reel { aspect-ratio: 9 / 16; }
 .vid img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
@@ -805,3 +825,73 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* chat header: phone number (tap to call) */
 .chat__phone { color: inherit; text-decoration: none; }
 .chat__phone:hover, .chat__phone:focus-visible { text-decoration: underline; color: #fff; }
+
+
+/* ---------- clouds & scroll motion (src/motion.js) ---------- */
+/* cloud bands where a photo section meets the page: the dense side is exactly the page colour */
+.seam { --sh: clamp(190px, 24vw, 380px); position: absolute; left: 0; right: 0; z-index: 4; height: var(--sh); pointer-events: none; overflow: hidden; }
+.seam--bottom { bottom: -2px; }
+.seam--top { top: -2px; }
+.seam__flip { position: absolute; inset: 0; }
+.seam--top .seam__flip { transform: scaleY(-1); }
+.seam__depth { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; }
+.seam__depth--back { height: 120%; opacity: .75; }
+/* solid page colour under each layer, so rising layers never open a gap at the section edge */
+.seam__depth::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: 60%; background: var(--paper); }
+.seam__layer {
+  /* one cloud tile keeps the picture's shape (4.5 : 1) on every screen; two tiles side by side loop seamlessly */
+  position: absolute; left: 0; bottom: 0; width: calc(var(--sh) * 9); min-width: 200%; height: 100%;
+  background: var(--img) repeat-x left bottom / 50% 100%;
+  animation: cloudDrift 150s linear infinite; animation-play-state: paused;
+}
+.seam__depth--back .seam__layer { animation-duration: 230s; animation-direction: reverse; }
+.is-live .seam__layer, .is-live .puff__drift { animation-play-state: running; will-change: transform; }
+.is-live .seam__depth, .puff.is-live { will-change: transform; }
+@keyframes cloudDrift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+/* the hero photo dissolves into the page under the values row */
+.hero .seam { --sh: calc(var(--values-h) + clamp(150px, 18vw, 300px)); }
+.hero .seam::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--values-h) * .9); background: linear-gradient(rgba(242, 239, 234, 0), var(--paper) 45%); }
+
+/* drifting cloud puffs inside the light sections, behind the content */
+.has-puff { position: relative; isolation: isolate; }
+.has-puff > .wrap { position: relative; z-index: 1; }
+.puff { position: absolute; z-index: 0; width: clamp(480px, 66vw, 1100px); pointer-events: none; opacity: .95; }
+.puff--left { left: -12vw; }
+.puff--right { right: -12vw; }
+.puff__drift { animation: puffDrift 46s ease-in-out infinite alternate; animation-play-state: paused; }
+.puff--left .puff__drift { animation-duration: 58s; }
+.puff img { display: block; width: 100%; height: auto; }
+@keyframes puffDrift { from { transform: translate3d(-5vw, 0, 0); } to { transform: translate3d(5vw, 0, 0); } }
+
+/* text split by motion.js: masked lines, words move as one piece */
+.st-line { padding-bottom: .08em; margin-bottom: -.08em; }
+.eyebrow__t .st-word { white-space: nowrap; }
+.has-motion main h2 .st-word { will-change: transform; }
+
+@media (max-width: 760px) {
+  .seam { --sh: clamp(140px, 42vw, 240px); }
+  .puff { width: 120vw; opacity: .8; }
+  .puff--left { left: -50vw; } .puff--right { right: -50vw; }
+  .hero__controls, .hero__caption { bottom: calc(var(--values-h) + 6rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seam__layer, .puff__drift { animation: none; }
+}
+/* hero: values row, dots and caption above the rising cloud */
+.hero .hero__values, .hero .hero__controls, .hero .hero__caption { z-index: 5; }
+/* photo sections: room for the cloud bands, so the clouds frame the content instead of covering it */
+.has-clouds .stories { padding-top: calc(clamp(6rem, 12vw, 11rem) + clamp(90px, 15vw, 240px)); padding-bottom: calc(clamp(6rem, 12vw, 11rem) + clamp(90px, 15vw, 240px)); }
+.has-clouds .closing { padding-top: calc(clamp(6rem, 12vw, 10rem) + clamp(90px, 15vw, 240px)); }
+/* soft mist under the cloud billows: the photo fades into the page instead of showing dark gaps */
+.seam__flip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 75%; background: linear-gradient(0deg, var(--paper) 0%, rgba(242, 239, 234, .82) 38%, rgba(242, 239, 234, .35) 70%, rgba(242, 239, 234, 0) 100%); }
+
+/* hero title split for the intro: room for descenders inside the line masks */
+.st-line--hero { padding-bottom: .14em; margin-bottom: -.14em; }
+
+/* until the intro plays, the hero's title, small heading, values, controls and clouds wait hidden (no flash) */
+.intro-wait .hero__title, .intro-wait .hero .eyebrow, .intro-wait .hero__values li, .intro-wait .hero__controls,
+.intro-wait .hero__caption, .intro-wait .hero .seam__flip { visibility: hidden; }
+/* snowfall / water bubble page effect (src/effects.js): above the content, below the navbar, menus, chat and pop-ups */
+.page-fx { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; pointer-events: none; }
+
+

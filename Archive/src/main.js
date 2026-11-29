@@ -8,6 +8,8 @@ import { renderMenus } from "./menu.js";
 import { initChat } from "./chat.js";
 import { CMS, loadContent, t, img, esc, md, fetchDoc, setLang } from "./cms.js";
 import { renderCms } from "./render.js";
+import { initMotion, initReveals, hideLoader } from "./motion.js";
+import { initEffects } from "./effects.js";
 import CREDITS from "./credits.json";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -21,7 +23,8 @@ await loadContent();
 renderCms();
 
 // ---------- smooth scroll ----------
-const lenis = REDUCED ? null : new Lenis({ lerp: 0.1, smoothWheel: true });
+// very smooth scrolling: a low lerp glides longer; touch keeps the native scroll (most natural on phones)
+const lenis = REDUCED ? null : new Lenis({ lerp: 0.075, smoothWheel: true, wheelMultiplier: 0.95, autoRaf: false });
 if (lenis) {
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -60,8 +63,11 @@ document.addEventListener("click", (e) => {
 // (the page may already have finished loading while the CMS content was being fetched)
 const started = performance.now();
 function onLoaded() {
-  const wait = Math.max(0, 1300 - (performance.now() - started));
-  setTimeout(() => { document.body.classList.add("loaded"); ScrollTrigger.refresh(); }, REDUCED ? 0 : wait);
+  const wait = Math.max(0, 1500 - (performance.now() - started)); // time for the logo + name to draw in
+  setTimeout(() => {
+    ScrollTrigger.refresh();
+    hideLoader(REDUCED); // the loader lifts away like a cloud bank; the intro / on-screen reveals start with it
+  }, REDUCED ? 0 : wait);
 }
 if (document.readyState === "complete") onLoaded();
 else window.addEventListener("load", onLoaded);
@@ -548,20 +554,18 @@ $("#open-credits").addEventListener("click", () => $("#credits").showModal());
 $("#close-credits").addEventListener("click", () => $("#credits").close());
 
 // ---------- reveals ----------
-const revealSel = [".section--light .eyebrow", ".section--paper .eyebrow", ".why .eyebrow", ".videos .eyebrow", ".h2", ".lede", ".cat", ".trek", ".craft__media", ".bento__item", ".support__col", ".guide", ".post", ".vid", ".qa", ".footer__grid > div", ".footer__strip > div", ".section-head__aside"];
+const revealSel = [".cat", ".trek", ".craft__media", ".bento__item", ".support__col", ".guide", ".post", ".vid", ".qa", ".footer__grid > div", ".footer__strip > div", ".section-head__aside"];
 const revealEls = $$(revealSel.join(",")).filter((el) => !el.closest(".hero"));
 revealEls.forEach((el) => {
-  el.classList.add("rv");
   const sibs = [...el.parentElement.children].filter((c) => c.matches(revealSel.join(",")));
   el.style.setProperty("--d", `${Math.min(sibs.indexOf(el), 6) * 90}ms`);
 });
-const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-  if (!en.isIntersecting) return;
-  en.target.classList.add("in");
-  io.unobserve(en.target);
-  setTimeout(() => en.target.style.setProperty("--d", "0ms"), 1400);
-}), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-revealEls.forEach((el) => io.observe(el));
+// cards and blocks fade up when they scroll into view and reset when they leave (both directions);
+// clouds, headings, paragraphs and parallax: motion.js
+if (REDUCED) revealEls.forEach((el) => el.classList.add("rv", "in"));
+else initReveals(revealEls);
+initMotion({ reduced: REDUCED });
+initEffects(); // snowfall / water bubble effect (trial): remove this line to switch it off
 
 document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("paused", document.hidden);

@@ -48,3 +48,29 @@ The visitor presses send. Nothing is stored on a server. WhatsApp buttons use th
 - Confirm social links (CMS → Settings → Social Links).
 - Replace Wikimedia photos with your own trip photos when you have them, and update `src/credits.json`.
 - Set absolute `og:image` / `og:url` once the domain is live.
+
+
+## Motion & clouds (`src/motion.js`)
+- **One continuous page colour** (`--paper`) behind every content section; photo sections (hero, team,
+  traveller stories, closing) dissolve into it with **cloud bands** at their edges (no colour bands between sections).
+- **Clouds**: original generated cloud pictures in `public/img/clouds/` (bands that melt into the page colour,
+  and soft wispy mist drifts in the open space at the top of light sections). They drift slowly sideways and move with the scroll at two depths.
+  Animations run only while a cloud is on screen; the pictures are decoded in the background before they are needed.
+- **Text**: headings rise word by word out of a line mask, small headings letter by letter, paragraphs line by line
+  (GSAP SplitText). Every reveal plays when the text enters the screen and reverses when it leaves, scrolling down or up.
+- **Smooth scroll**: Lenis (`lerp 0.075`) driven by the GSAP ticker; only transform/opacity are animated.
+  Measured at 60 fps on an Intel Iris Xe laptop GPU.
+- **Loading screen**: light screen with mist drifting in behind the logo; the logo draws itself, the name and a gold
+  progress line come in; the mist parts and when the site is
+  ready the whole screen lifts away like a cloud bank (`hideLoader()` in `motion.js`), uncovering the mountains.
+- **Load / reload intro**: reveals wait for the loading screen. At the top of the page
+  the hero title rises word by word, the clouds rise from below, the photo settles and the values row comes up;
+  after a reload further down the page, whatever is on screen animates in. Nothing flashes before it animates.
+- Visitors with *reduce motion* turned on get still clouds and plain, visible text.
+- Where the clouds go: `SEAMS` and `PUFFS` at the top of `src/motion.js`.
+
+- **Page effect (trial, `src/effects.js`)** over the whole page, reacting to the mouse / touch:
+  `snow` (default) snowflakes fall at different depths; the mouse blows nearby flakes away, a click sends a gust;
+  `bubbles` water bubbles rise from the bottom; touching one pops it, a click pops the ones around it; `off`.
+  Try them with `?effect=bubbles` etc. in the address (remembered per browser). Change the default with `DEFAULT`
+  in `effects.js`; remove the effect with the `initEffects()` line in `main.js`. Off for reduced motion; paused in hidden tabs.
