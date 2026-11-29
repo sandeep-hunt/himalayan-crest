@@ -895,3 +895,47 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 .page-fx { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; pointer-events: none; }
 
 
+/* hero slideshow controls: a vertical rail clear of the headline - left gutter on wide screens, right edge on phones.
+   Centred with inset + margin, not transform: GSAP animates the transform in src/motion.js. */
+@media (min-width: 1024px), (max-width: 640px) {
+  .hero .hero__controls { flex-direction: column; gap: .9rem; }
+  .hero__dots { flex-direction: column; gap: .35rem; }
+  .hero__dots button { width: 34px; height: 40px; justify-items: center; align-items: stretch; }
+  .hero__dots i { width: 2px; height: 100%; }
+  .hero__dots i::after { transform: scaleY(0); transform-origin: top; }
+  .hero__dots button[aria-current="true"] i::after { transform: scaleY(1); }
+  .hero__dots button.is-running i::after { transform: scaleY(0); animation-name: fill-y; }
+  .hero.is-paused .hero__dots button[aria-current="true"] i::after { transform: scaleY(1); }
+}
+@keyframes fill-y { to { transform: scaleY(1); } }
+@media (min-width: 1024px) {
+  .hero .hero__controls { left: calc(var(--gutter) / 2 - 17px); top: 0; bottom: var(--values-h); height: max-content; margin: auto 0; }
+}
+/* phones: rail on the right edge, its foot level with the caption (which stays bottom-left) */
+@media (max-width: 640px) {
+  .hero .hero__controls { left: auto; right: 6px; bottom: calc(var(--values-h) + 3.6rem); gap: .6rem; }
+  .hero__dots { gap: .2rem; }
+  .hero__dots button { height: 30px; }
+  .hero .hero__caption { bottom: calc(var(--values-h) + 4.2rem); }
+}
+/* short phone screens: headline a little higher, rail and caption a little lower, so they don't meet */
+@media (max-width: 640px) and (max-height: 680px) {
+  .hero__copy { top: 35%; }
+  .hero .hero__controls { bottom: calc(var(--values-h) + 2rem); }
+  .hero__dots button { height: 24px; }
+  .hero .hero__caption { bottom: calc(var(--values-h) + 2.6rem); }
+}
+/* small phones: logo + WhatsApp + menu button did not fit in one row and the menu button was squeezed to an invisible 16px */
+.nav__burger { flex: 0 0 44px; }
+@media (max-width: 420px) {
+  .nav { gap: .6rem; }
+  .brand { min-width: 0; gap: .6rem; }
+  .brand__name { font-size: 13.5px; letter-spacing: .14em; }
+  .brand__sub { white-space: nowrap; letter-spacing: .3em; }
+}
+/* very small phones (320-350px wide): single-line logo */
+@media (max-width: 350px) {
+  .brand__sub { display: none; }
+  .brand__name { font-size: 12.5px; letter-spacing: .1em; }
+  .brand__mark { width: 28px; height: 32px; }
+}
