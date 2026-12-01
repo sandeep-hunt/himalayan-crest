@@ -117,6 +117,9 @@ Create the database first: `CREATE DATABASE crest_himalaya CHARACTER SET utf8mb4
 
 ## Deploying on Hostinger
 
+> The live site runs on a HimalayanHost cPanel account. For that setup (build script, first install, updates,
+> troubleshooting) see [../DEPLOYMENT.md](../DEPLOYMENT.md). The steps below are the original Hostinger notes.
+
 1. **Database:** hPanel → Databases → create a MySQL database + user. Note the name, user and password.
 2. **CMS (subdomain recommended, e.g. `cms.cresthimalaya.com`):**
    - Upload the `crest-cms` folder (without `vendor/` and `node_modules/`) to e.g. `~/crest-cms`.

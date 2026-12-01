@@ -1,0 +1,2 @@
+# upload packages made by scripts/build-deploy.sh (contain secrets: app key, admin password)
+/deploy/
