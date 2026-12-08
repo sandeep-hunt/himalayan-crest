@@ -393,7 +393,7 @@ mm.add({ desktop: "(min-width: 901px) and (prefers-reduced-motion: no-preference
   if (ctx.conditions.desktop) {
     $(".crew").classList.remove("crew--static");
     renderCrew(0);
-    ScrollTrigger.create({ trigger: "#crew", start: "top top", end: () => "+=" + (crewCards.length - 1) * innerHeight * 0.75, pin: ".crew__pin", scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => renderCrew(s.progress) });
+    ScrollTrigger.create({ trigger: ".crew__pin", start: "top top", end: () => "+=" + (crewCards.length - 1) * innerHeight * 0.75, pin: ".crew__pin", scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => renderCrew(s.progress) });
   } else {
     $(".crew").classList.add("crew--static");
     crewCards.forEach((el) => { el.style.cssText = ""; });

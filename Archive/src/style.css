@@ -341,7 +341,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ---------- 5c. journey support ---------- */
-.support { padding: clamp(3rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); }
+.support { padding: clamp(1rem, 2vw, 2rem) 0 clamp(3rem, 6vw, 5rem); }
 .support__head { text-align: center; margin-bottom: 3rem; }
 .support__head .eyebrow { justify-content: center; }
 .support__head .lede { margin: 0 auto; }
@@ -950,8 +950,20 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* a veil of mist over the photo, like high-altitude haze */
 .why__band::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(242, 239, 234, .05), rgba(242, 239, 234, .45) 75%); }
 /* the team section's clouds overlap the lower fade of the mountains: no empty strip between them */
-.has-clouds .why__band { margin-bottom: calc(clamp(190px, 24vw, 380px) * -0.62); }
+.has-clouds .why__band { margin-bottom: calc(clamp(190px, 24vw, 380px) * -0.5); }
+/* the team section's top clouds are shorter (and follow the screen height), so they end above its heading */
+/* the team section keeps tall, fluffy clouds at its top (like its bottom) and gets extra space above its
+   content for them, so the clouds end before the heading; the pinned gallery starts after this space (main.js) */
+.has-clouds .crew { padding-top: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); padding-bottom: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); }
 @media (max-width: 760px) { .has-clouds .why__band { margin-bottom: calc(clamp(140px, 42vw, 240px) * -0.25); } }
 /* the mountains sit above the team section's cloud edge, so their soft lower fade lies over it (no hard line) */
 .why.has-band { z-index: 6; }
-@media (max-width: 760px) { .has-clouds .crew { padding-top: clamp(60px, 18vw, 90px); } }
+@media (max-width: 760px) { .has-clouds .crew { padding-top: clamp(90px, 30vw, 150px); padding-bottom: clamp(90px, 30vw, 150px); } }
+/* the team photo fades in at its top edge, so no line shows where it starts under the clouds */
+.has-clouds .crew__bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); }
+/* "Full Journey Support" starts inside the solid lower part of the team section's cloud band (smaller gap) */
+.has-clouds .support { margin-top: calc(clamp(190px, 24vw, 380px) * -0.3); z-index: 5; }
+@media (max-width: 760px) { .has-clouds .support { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
+
+/* Faded peak band under Journey Support, blending into the Traveler Stories clouds */
+.support__band .why__band-img { background-position: center 28%; }

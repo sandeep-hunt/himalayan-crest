@@ -384,6 +384,7 @@ return [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'tr' => true],
                 ['name' => 'items', 'label' => 'Items (one per line)', 'type' => 'lines', 'tr' => true],
             ]],
+            ['name' => 'band_image', 'label' => 'Faded photo below the cards (before Traveler Stories)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
         ]],
         'stories' => ['label' => 'Traveler Stories (heading)', 'note' => 'The stories themselves are edited in [Traveler Stories](admin/content/reviews). The TripAdvisor and Google links are in [Settings → Social Links](admin/settings/social).', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
