@@ -362,6 +362,7 @@ return [
             ['name' => 'title_em', 'label' => 'Heading (italic part)', 'type' => 'text', 'tr' => true],
             ['name' => 'lede', 'label' => 'Text', 'type' => 'textarea', 'tr' => true],
             ['name' => 'image', 'label' => 'Quote photo', 'type' => 'image'],
+            ['name' => 'band_image', 'label' => 'Faded photo below the cards (between Why and the Team)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
             ['name' => 'quote', 'label' => 'Founder quote', 'type' => 'textarea', 'tr' => true],
             ['name' => 'quote_by', 'label' => 'Quote by', 'type' => 'text', 'tr' => true],
             ['name' => 'items', 'label' => 'Reasons', 'type' => 'group', 'count' => 4, 'fields' => [

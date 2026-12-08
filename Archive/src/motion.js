@@ -119,8 +119,10 @@ export function initMotion({ reduced }) {
     liveWhileVisible(s);
     const st = { trigger: s, start: "top bottom", end: "bottom top", scrub: 1.2 };
     // inside the (mirrored for top bands) seam the layers only rise: the dense edge never leaves the section edge
-    gsap.fromTo(s.querySelector(".seam__depth--back"), { yPercent: 0 }, { yPercent: -16, ease: "none", scrollTrigger: st });
-    gsap.fromTo(s.querySelector(".seam__depth--front"), { yPercent: 0 }, { yPercent: -28, ease: "none", scrollTrigger: { ...st } });
+    // the hero cloud rises less, so it stays close to the values row under it
+    const k = s.closest("#hero") ? 0.35 : 1;
+    gsap.fromTo(s.querySelector(".seam__depth--back"), { yPercent: 0 }, { yPercent: -16 * k, ease: "none", scrollTrigger: st });
+    gsap.fromTo(s.querySelector(".seam__depth--front"), { yPercent: 0 }, { yPercent: -28 * k, ease: "none", scrollTrigger: { ...st } });
   });
   puffs.forEach((p) => {
     liveWhileVisible(p);
@@ -137,7 +139,7 @@ export function initMotion({ reduced }) {
   }
 
   // ---------- photo sections: background moves slower than the page ----------
-  $$(".closing__bg").forEach((bg) => {
+  $$(".closing__bg, .why__band-img").forEach((bg) => {
     gsap.fromTo(bg, { yPercent: -8 }, { yPercent: 8, ease: "none", scrollTrigger: { trigger: bg.parentElement, start: "top bottom", end: "bottom top", scrub: 1 } });
   });
 
