@@ -15,7 +15,9 @@ import { SplitText } from "gsap/SplitText";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const IMG = (n) => `img/clouds/${n}.webp`;
+// Absolute from the site root: the cloud bands use this inside a CSS variable (--img:url(...)), and a relative
+// url() there resolves against the built stylesheet in /assets/, so it pointed at /assets/img/... (404) in production.
+const IMG = (n) => `${import.meta.env.BASE_URL}img/clouds/${n}.webp`;
 
 // where the cloud bands go: [section selector, edge]
 const SEAMS = [
