@@ -422,6 +422,7 @@ return [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
             ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
             ['name' => 'lede', 'label' => 'Text', 'type' => 'textarea', 'tr' => true],
+            ['name' => 'band_image', 'label' => 'Faded photo below the questions (before the closing section)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
         ], 'buttons' => [
             'faq.whatsapp' => 'Button: ask on WhatsApp',
         ]],

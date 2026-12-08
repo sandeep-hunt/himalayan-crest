@@ -967,3 +967,11 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 
 /* Faded peak band under Journey Support, blending into the Traveler Stories clouds */
 .support__band .why__band-img { background-position: center 28%; }
+
+/* Prepare sits on the solid base of the Traveler Stories bottom clouds (no empty gap) */
+.has-clouds .prepare { position: relative; z-index: 5; margin-top: calc(clamp(190px, 24vw, 380px) * -0.45); padding-top: clamp(1rem, 2vw, 2rem); }
+@media (max-width: 760px) { .has-clouds .prepare { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
+
+/* Faded peak band under the FAQ, blending into the closing section clouds */
+.has-clouds .faq { position: relative; z-index: 6; }
+.faq__band .why__band-img { background-position: center 30%; filter: grayscale(1) contrast(1.15) brightness(1.02); opacity: .7; }
