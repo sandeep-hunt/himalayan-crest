@@ -225,7 +225,7 @@ html.lenis, html.lenis body { height: auto; }
 /* ---------- 2. find your next adventure ---------- */
 /* every content section sits on the same page colour (body); photo sections melt into it with clouds */
 .section--light, .section--paper { background: transparent; color: var(--ink); }
-.find { padding: clamp(4.5rem, 9vw, 7.5rem) 0; }
+.find { padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .find__cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 2.6rem; }
 .cat {
   position: relative; display: block; text-align: left; border: 0; padding: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 7 / 8;
@@ -243,7 +243,7 @@ html.lenis, html.lenis body { height: auto; }
 .cat__link { margin-top: .3rem; font: 500 11px var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: var(--accent); }
 
 /* ---------- 4. journeys ---------- */
-.journeys { padding: clamp(5rem, 10vw, 9rem) 0; }
+.journeys { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 2.6rem; flex-wrap: wrap; }
 .section-head .h2 { margin: 0; }
 .section-head__aside { max-width: 22em; color: var(--ink-muted); margin: 0; }
@@ -283,7 +283,7 @@ html.lenis, html.lenis body { height: auto; }
 .trek:hover .trek__go span { transform: translateX(4px); }
 
 /* ---------- 4. craft your crest experience ---------- */
-.craft { padding: clamp(5rem, 10vw, 8rem) 0; }
+.craft { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .craft__grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
 .craft__tags { list-style: none; margin: 0 0 2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .craft__tags li { background: #fff; border: 1px solid var(--line-dark); border-radius: 999px; padding: .5rem 1rem; font-size: 14px; }
@@ -294,7 +294,7 @@ html.lenis, html.lenis body { height: auto; }
 .craft__stat span { font: 500 11px var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: var(--stone); }
 
 /* ---------- 6. why ---------- */
-.why { position: relative; color: var(--ink); padding: clamp(5rem, 10vw, 9rem) 0; }
+.why { position: relative; color: var(--ink); padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); }
 .why__head { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 5vw, 5rem); align-items: end; }
 .why__head .lede { margin-bottom: 1.4rem; }
 .bento__n { font: 500 11px var(--font-label); letter-spacing: .24em; color: var(--accent); }
@@ -341,7 +341,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 /* ---------- 5c. journey support ---------- */
-.support { padding: clamp(5rem, 10vw, 8rem) 0; }
+.support { padding: clamp(1rem, 2vw, 2rem) 0 clamp(3rem, 6vw, 5rem); }
 .support__head { text-align: center; margin-bottom: 3rem; }
 .support__head .eyebrow { justify-content: center; }
 .support__head .lede { margin: 0 auto; }
@@ -354,7 +354,7 @@ html.lenis, html.lenis body { height: auto; }
 .support__col li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
 
 /* ---------- 7. prepare ---------- */
-.prepare { padding: clamp(5rem, 10vw, 8rem) 0; }
+.prepare { padding: clamp(3rem, 6vw, 5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .guides { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .guide {
   background: #fff; border: 1px solid var(--line-dark); border-radius: 14px; padding: 1.7rem 1.6rem; text-decoration: none; display: flex; flex-direction: column; gap: .4rem;
@@ -366,7 +366,7 @@ html.lenis, html.lenis body { height: auto; }
 .guide p { margin: 0; color: var(--ink-muted); font-size: 14.5px; line-height: 1.5; }
 
 /* ---------- 8. blog ---------- */
-.blog { padding: clamp(5rem, 10vw, 8rem) 0; }
+.blog { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .blog__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
 .post { text-decoration: none; display: flex; flex-direction: column; }
 .post__media { aspect-ratio: 16 / 9; overflow: hidden; border-radius: 14px; }
@@ -381,7 +381,7 @@ html.lenis, html.lenis body { height: auto; }
 .post:hover .post__more span { transform: translateX(4px); }
 
 /* ---------- 9. videos & reels ---------- */
-.videos { position: relative; color: var(--ink); padding: clamp(5rem, 10vw, 8rem) 0; }
+.videos { position: relative; color: var(--ink); padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
 .videos__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 .videos__sub { font: 500 11px var(--font-label); letter-spacing: .3em; text-transform: uppercase; color: var(--ink-muted); margin: 2.6rem 0 1rem; }
 .reels { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4rem) / 5); gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -417,7 +417,7 @@ html.lenis, html.lenis body { height: auto; }
 .stories__reviews { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2.6rem; }
 
 /* ---------- 11. faq ---------- */
-.faq { padding: clamp(5rem, 10vw, 9rem) 0; }
+.faq { padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); }
 .faq__grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .faq__side { position: sticky; top: 7rem; }
 .qa { border-bottom: 1px solid var(--line-dark); }
@@ -891,8 +891,6 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* until the intro plays, the hero's title, small heading, values, controls and clouds wait hidden (no flash) */
 .intro-wait .hero__title, .intro-wait .hero .eyebrow, .intro-wait .hero__values li, .intro-wait .hero__controls,
 .intro-wait .hero__caption, .intro-wait .hero .seam__flip { visibility: hidden; }
-/* snowfall / water bubble page effect (src/effects.js): above the content, below the navbar, menus, chat and pop-ups */
-.page-fx { position: fixed; inset: 0; z-index: 40; width: 100vw; height: 100vh; pointer-events: none; }
 
 
 /* hero slideshow controls: a vertical rail clear of the headline - left gutter on wide screens, right edge on phones.
@@ -939,3 +937,41 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
   .brand__name { font-size: 12.5px; letter-spacing: .1em; }
   .brand__mark { width: 28px; height: 32px; }
 }
+
+/* faded black-and-white photo between "Why Crest Himalaya" and the team: melts into the page at both edges */
+.has-band { padding-bottom: 0 !important; }
+.why__band {
+  position: relative; height: clamp(260px, 34vw, 560px); margin-top: clamp(.5rem, 2vw, 1.5rem); overflow: hidden; pointer-events: none;
+  /* the fade sits on the band (fixed), so the photo can move inside it without showing an edge */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 58%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 32%, #000 58%, transparent 100%);
+}
+.why__band-img { position: absolute; inset: -12% 0; background: center 38% / cover no-repeat; filter: grayscale(1) contrast(.82) brightness(1.28); opacity: .6; }
+/* a veil of mist over the photo, like high-altitude haze */
+.why__band::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(242, 239, 234, .05), rgba(242, 239, 234, .45) 75%); }
+/* the team section's clouds overlap the lower fade of the mountains: no empty strip between them */
+.has-clouds .why__band { margin-bottom: calc(clamp(190px, 24vw, 380px) * -0.5); }
+/* the team section's top clouds are shorter (and follow the screen height), so they end above its heading */
+/* the team section keeps tall, fluffy clouds at its top (like its bottom) and gets extra space above its
+   content for them, so the clouds end before the heading; the pinned gallery starts after this space (main.js) */
+.has-clouds .crew { padding-top: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); padding-bottom: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); }
+@media (max-width: 760px) { .has-clouds .why__band { margin-bottom: calc(clamp(140px, 42vw, 240px) * -0.25); } }
+/* the mountains sit above the team section's cloud edge, so their soft lower fade lies over it (no hard line) */
+.why.has-band { z-index: 6; }
+@media (max-width: 760px) { .has-clouds .crew { padding-top: clamp(90px, 30vw, 150px); padding-bottom: clamp(90px, 30vw, 150px); } }
+/* the team photo fades in at its top edge, so no line shows where it starts under the clouds */
+.has-clouds .crew__bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); }
+/* "Full Journey Support" starts inside the solid lower part of the team section's cloud band (smaller gap) */
+.has-clouds .support { margin-top: calc(clamp(190px, 24vw, 380px) * -0.3); z-index: 5; }
+@media (max-width: 760px) { .has-clouds .support { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
+
+/* Faded peak band under Journey Support, blending into the Traveler Stories clouds */
+.support__band .why__band-img { background-position: center 28%; }
+
+/* Prepare sits on the solid base of the Traveler Stories bottom clouds (no empty gap) */
+.has-clouds .prepare { position: relative; z-index: 5; margin-top: calc(clamp(190px, 24vw, 380px) * -0.45); padding-top: clamp(1rem, 2vw, 2rem); }
+@media (max-width: 760px) { .has-clouds .prepare { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
+
+/* Faded peak band under the FAQ, blending into the closing section clouds */
+.has-clouds .faq { position: relative; z-index: 6; }
+.faq__band .why__band-img { background-position: center 30%; filter: grayscale(1) contrast(1.15) brightness(1.02); opacity: .7; }

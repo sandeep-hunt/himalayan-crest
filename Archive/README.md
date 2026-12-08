@@ -69,8 +69,3 @@ The visitor presses send. Nothing is stored on a server. WhatsApp buttons use th
 - Visitors with *reduce motion* turned on get still clouds and plain, visible text.
 - Where the clouds go: `SEAMS` and `PUFFS` at the top of `src/motion.js`.
 
-- **Page effect (trial, `src/effects.js`)** over the whole page, reacting to the mouse / touch:
-  `snow` (default) snowflakes fall at different depths; the mouse blows nearby flakes away, a click sends a gust;
-  `bubbles` water bubbles rise from the bottom; touching one pops it, a click pops the ones around it; `off`.
-  Try them with `?effect=bubbles` etc. in the address (remembered per browser). Change the default with `DEFAULT`
-  in `effects.js`; remove the effect with the `initEffects()` line in `main.js`. Off for reduced motion; paused in hidden tabs.

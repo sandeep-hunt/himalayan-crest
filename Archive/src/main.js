@@ -9,7 +9,6 @@ import { initChat } from "./chat.js";
 import { CMS, loadContent, t, img, esc, md, fetchDoc, setLang } from "./cms.js";
 import { renderCms } from "./render.js";
 import { initMotion, initReveals, hideLoader } from "./motion.js";
-import { initEffects } from "./effects.js";
 import CREDITS from "./credits.json";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -394,7 +393,7 @@ mm.add({ desktop: "(min-width: 901px) and (prefers-reduced-motion: no-preference
   if (ctx.conditions.desktop) {
     $(".crew").classList.remove("crew--static");
     renderCrew(0);
-    ScrollTrigger.create({ trigger: "#crew", start: "top top", end: () => "+=" + (crewCards.length - 1) * innerHeight * 0.75, pin: ".crew__pin", scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => renderCrew(s.progress) });
+    ScrollTrigger.create({ trigger: ".crew__pin", start: "top top", end: () => "+=" + (crewCards.length - 1) * innerHeight * 0.75, pin: ".crew__pin", scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => renderCrew(s.progress) });
   } else {
     $(".crew").classList.add("crew--static");
     crewCards.forEach((el) => { el.style.cssText = ""; });
@@ -565,7 +564,6 @@ revealEls.forEach((el) => {
 if (REDUCED) revealEls.forEach((el) => el.classList.add("rv", "in"));
 else initReveals(revealEls);
 initMotion({ reduced: REDUCED });
-initEffects(); // snowfall / water bubble effect (trial): remove this line to switch it off
 
 document.addEventListener("visibilitychange", () => {
   document.body.classList.toggle("paused", document.hidden);
