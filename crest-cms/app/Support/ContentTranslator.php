@@ -116,9 +116,9 @@ class ContentTranslator
                 $dirty = false;
                 foreach ($trFields as $name) {
                     $v = $item->getAttribute($name);
-                    if (is_array($v) && array_key_exists($code, $v)) {
-                        unset($v[$code]);
-                        $item->setAttribute($name, $v);
+                    // {"en": …, "te": …} or a list of rows holding such objects (itinerary days)
+                    if (is_array($v) && ($nv = $strip($v)) !== $v) {
+                        $item->setAttribute($name, $nv);
                         $dirty = true;
                     }
                 }
@@ -249,7 +249,7 @@ class ContentTranslator
     {
         foreach ($fields as $f) {
             $name = $f['name'];
-            if ($f['type'] === 'group') {
+            if ($f['type'] === 'group' || $f['type'] === 'days') {
                 foreach ((array) ($data[$name] ?? []) as $i => $item) {
                     self::collect($f['fields'], (array) $item, [...$path, $name, $i], $units);
                 }

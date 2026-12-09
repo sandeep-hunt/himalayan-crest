@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Crypt;
  *   image         name (existing path), name_file (upload), name_remove (checkbox)
  *   gallery       name_keep[] (existing paths), name_files[] (uploads)
  *   group         prefix.name.0.subfield ...
+ *   days          name.0.title.en, name.0.details.en, ... (any number of rows, added in the browser)
  */
 class Fields
 {
@@ -44,6 +45,10 @@ class Fields
                     for ($i = 0; $i < ($f['count'] ?? 1); $i++) {
                         $rules += self::rules($f['fields'], "$key.$i");
                     }
+                    break;
+                case 'days':
+                    $rules[$key] = 'nullable|array|max:200';
+                    $rules += self::rules($f['fields'], "$key.*");
                     break;
                 case 'image':
                     $rules[$key.'_file'] = 'nullable|'.Media::RULE;
@@ -108,6 +113,11 @@ class Fields
                 }
                 continue;
             }
+            if ($f['type'] === 'days') {
+                $names[$key] = $label;
+                $names += self::attributeNames($f['fields'], "$key.*", $label.' – ');
+                continue;
+            }
             $names[$key] = $label;
             $names[$key.'_file'] = $label;
             $names[$key.'_files.*'] = $label;
@@ -139,6 +149,18 @@ class Fields
                         $items[] = self::values($f['fields'], $request, "$key.$i", $current[$i] ?? [], $folder);
                     }
                     $out[$name] = $items;
+                    break;
+
+                case 'days':
+                    // rows in the order they were sent; rows left completely empty are dropped
+                    $rows = [];
+                    foreach (array_keys((array) $request->input($key, [])) as $i) {
+                        $row = self::values($f['fields'], $request, "$key.$i", [], $folder);
+                        if (array_filter($row, fn ($v) => $v !== null && $v !== '' && $v !== [])) {
+                            $rows[] = $row;
+                        }
+                    }
+                    $out[$name] = $rows ?: null;
                     break;
 
                 case 'image':
@@ -270,6 +292,9 @@ class Fields
         if ($f['type'] === 'group') {
             return array_map(fn ($item) => self::resolveAll($f['fields'], (array) $item, $locale), (array) $value);
         }
+        if ($f['type'] === 'days') {
+            return self::days((array) $value, $locale);
+        }
         if (! empty($f['tr'])) {
             if (is_array($value) && ! array_is_list($value)) {
                 $v = $value[$locale] ?? null;
@@ -287,6 +312,32 @@ class Fields
         }
 
         return $value;
+    }
+
+    /**
+     * Itinerary rows for the website: [{title, details}] in $locale (English when not translated yet).
+     * Rows stored as plain strings (older content) are passed through as {title: line}.
+     */
+    public static function days(array $rows, string $locale): array
+    {
+        $fallback = config('cms.fallback_locale', 'en');
+        $pick = function (mixed $v) use ($locale, $fallback): string {
+            if (! is_array($v)) {
+                return trim((string) $v);
+            }
+            $t = trim((string) ($v[$locale] ?? ''));
+
+            return $t !== '' ? $t : trim((string) ($v[$fallback] ?? ''));
+        };
+        $out = [];
+        foreach ($rows as $row) {
+            $item = is_array($row) ? ['title' => $pick($row['title'] ?? ''), 'details' => $pick($row['details'] ?? '')] : ['title' => trim((string) $row), 'details' => ''];
+            if ($item['title'] !== '' || $item['details'] !== '') {
+                $out[] = $item;
+            }
+        }
+
+        return $out;
     }
 
     public static function resolveAll(array $fields, array $values, string $locale): array
@@ -308,7 +359,7 @@ class Fields
         $total = 0;
         $done = 0;
         foreach ($fields as $f) {
-            if ($f['type'] === 'group') {
+            if ($f['type'] === 'group' || $f['type'] === 'days') {
                 foreach ((array) ($values[$f['name']] ?? []) as $item) {
                     [$t, $d] = self::completeness($f['fields'], (array) $item, $locale);
                     $total += $t;

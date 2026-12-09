@@ -8,10 +8,11 @@ class Trek extends CmsModel
 {
     public array $translatable = [
         'name', 'badge', 'summary', 'difficulty', 'grade', 'area', 'region', 'start_point', 'season',
-        'highlights', 'itinerary', 'inclusions', 'exclusions',
+        'highlights', 'inclusions', 'exclusions',
     ];
 
-    public array $jsonFields = ['months', 'tags', 'gallery'];
+    /** itinerary: list of days [{"title": {"en": …}, "details": {"en": …}}, …] (each text translated on its own) */
+    public array $jsonFields = ['months', 'tags', 'gallery', 'itinerary'];
 
     protected function casts(): array
     {

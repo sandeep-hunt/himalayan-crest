@@ -17,7 +17,33 @@
   $type = $f['type'];
 @endphp
 
-@if ($type === 'group')
+@if ($type === 'days')
+  @php
+    // rows sent back after a validation error, else the stored rows; older one-line days ("Day 1: …") are split
+    $rows = array_values((array) (old($key) ?? $value ?? []));
+    $rows = array_map(function ($r) {
+        if (is_array($r)) return $r;
+        $r = trim((string) $r);
+        return preg_match('/^([^:]{1,40}):\s*(.+)$/u', $r, $m) ? ['title' => ['en' => trim($m[1])], 'details' => ['en' => trim($m[2])]] : ['title' => ['en' => $r]];
+    }, $rows);
+  @endphp
+  <div class="field field--days {{ $err ? 'has-error' : '' }}" data-days="{{ $key }}">
+    <p class="field__label">
+      {{ $f['label'] }}
+      @if ($tr && count(\App\Support\Locales::enabled()) > 1)<span class="tr-badge" title="Edited in English; the other languages are translated automatically when you save">Translated automatically</span>@endif
+    </p>
+    @if (! empty($f['help']))<p class="help days__help">{{ $f['help'] }}</p>@endif
+    <ol class="days" data-days-list>
+      @foreach ($rows as $i => $row)
+        @include('admin.partials.day-row', ['f' => $f, 'key' => $key, 'i' => $i, 'row' => $row])
+      @endforeach
+    </ol>
+    <p class="days__empty muted" data-days-empty @if ($rows) hidden @endif>No days yet.</p>
+    <template data-days-template>@include('admin.partials.day-row', ['f' => $f, 'key' => $key, 'i' => '__N__', 'row' => []])</template>
+    <button type="button" class="btn days__add" data-days-add>@include('admin.partials.icon', ['name' => 'plus']) {{ $f['add'] ?? 'Add a row' }}</button>
+    @if ($err)<p class="field__err">{{ $err }}</p>@endif
+  </div>
+@elseif ($type === 'group')
   <fieldset class="group">
     <legend>{{ $f['label'] }}</legend>
     <div class="group__items">
@@ -55,9 +81,9 @@
               {{-- other languages: view only --}}
               @include('admin.partials.tr-view', ['name' => "{$name}[{$code}]", 'value' => $v, 'hasEnglish' => (string) $en !== '', 'code' => $code, 'rtl' => ! empty($l['rtl'])])
             @elseif ($tag === 'input')
-              <input type="text" id="{{ $id }}_{{ $code }}" name="{{ $name }}[{{ $code }}]" value="{{ $v }}" dir="{{ ! empty($l['rtl']) ? 'rtl' : 'auto' }}" lang="{{ $code }}" />
+              <input type="text" id="{{ $id }}_{{ $code }}" name="{{ $name }}[{{ $code }}]" value="{{ $v }}" dir="{{ ! empty($l['rtl']) ? 'rtl' : 'auto' }}" lang="{{ $code }}" @if (! empty($f['placeholder'])) placeholder="{{ $f['placeholder'] }}" @endif />
             @else
-              <textarea id="{{ $id }}_{{ $code }}" name="{{ $name }}[{{ $code }}]" rows="{{ $rows }}" dir="{{ ! empty($l['rtl']) ? 'rtl' : 'auto' }}" lang="{{ $code }}" class="{{ $type === 'markdown' ? 'mono' : '' }}">{{ $v }}</textarea>
+              <textarea id="{{ $id }}_{{ $code }}" name="{{ $name }}[{{ $code }}]" rows="{{ $rows }}" dir="{{ ! empty($l['rtl']) ? 'rtl' : 'auto' }}" lang="{{ $code }}" class="{{ $type === 'markdown' ? 'mono' : '' }}" @if (! empty($f['placeholder'])) placeholder="{{ $f['placeholder'] }}" @endif>{{ $v }}</textarea>
             @endif
           </div>
         @endforeach

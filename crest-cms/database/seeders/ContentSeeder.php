@@ -27,6 +27,18 @@ class ContentSeeder extends Seeder
         return $v === null || $v === '' || $v === [] ? null : ['en' => $v];
     }
 
+    /** "Day 1: Arrive Kathmandu" lines → itinerary rows [{title: {en}, details: {en}}] */
+    private function days(array $lines): array
+    {
+        return array_map(function (string $line) {
+            if (preg_match('/^([^:]{1,40}):\s*(.+)$/u', $line, $m)) {
+                return ['title' => ['en' => trim($m[1])], 'details' => ['en' => trim($m[2])]];
+            }
+
+            return ['title' => ['en' => trim($line)]];
+        }, $lines);
+    }
+
     private function img(string $file): string
     {
         return 'uploads/seed/'.$file;
@@ -301,7 +313,7 @@ class ContentSeeder extends Seeder
                 'difficulty' => $this->en($t[5]), 'days' => $t[6], 'max_altitude' => $t[7], 'grade' => $this->en($t[8]),
                 'price' => $t[9], 'image' => $this->img($t[10]), 'region' => $this->en($t[11]), 'start_point' => $this->en($t[12]),
                 'season' => $this->en($t[13]), 'months' => $t[14], 'tags' => $t[15], 'summary' => $this->en($t[16]),
-                'highlights' => $this->en($t[17]), 'itinerary' => $this->en($t[18]), 'exclusions' => $this->en($exclusions),
+                'highlights' => $this->en($t[17]), 'itinerary' => $this->days($t[18]), 'exclusions' => $this->en($exclusions),
                 'gallery' => [], 'is_featured' => $t[19], 'sort_order' => $i + 1, 'is_published' => true,
             ]);
         }

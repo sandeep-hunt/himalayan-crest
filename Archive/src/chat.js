@@ -5,7 +5,7 @@
 // The assistant always speaks English (client decision): when the website is shown in another
 // language, the CMS also sends the English treks and FAQs for it (CHAT_DATA), and the chat.* texts are English.
 import { TREKS as SITE_TREKS, FAQS as SITE_FAQS, CHAT_DATA, CHAT_INFO as INFO } from "./data.js";
-import { fmt, upcoming } from "./treks.js";
+import { fmt, upcoming, dayRows } from "./treks.js";
 import { esc, img, t as tx, CMS, CMS_URL } from "./cms.js";
 
 // The visitor's details (asked first) and the conversation id, kept in this browser
@@ -248,7 +248,7 @@ export function initChat(api) {
     bot(`${card(x)}<p>${esc(x.summary)}</p>
       <ul class="msg__list"><li><b>${H("lbl_max_alt", "Max altitude")}:</b> ${esc(x.alt)}</li><li><b>${H("lbl_grade", "Grade")}:</b> ${esc(x.grade)}</li><li><b>${H("lbl_region", "Region")}:</b> ${esc(x.region)}${x.start ? `, ${H("starts_in", "starts in")} ${esc(x.start)}` : ""}</li><li><b>${H("lbl_season", "Best season")}:</b> ${esc(x.season)}</li>
       ${x.highlights.length ? `<li><b>${H("lbl_highlights", "Highlights")}:</b> ${esc(x.highlights.join("; "))}</li>` : ""}</ul>
-      ${x.itinerary.length ? `<p><b>${H("lbl_itinerary", "Itinerary")}:</b></p><ul class="msg__list msg__list--it">${x.itinerary.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}
+      ${x.itinerary.length ? `<p><b>${H("lbl_itinerary", "Itinerary")}:</b></p><ul class="msg__list msg__list--it">${dayRows(x.itinerary).map((d) => `<li>${d.details ? `<b>${esc(d.title)}:</b> ${esc(d.details)}` : esc(d.title)}</li>`).join("")}</ul>` : ""}
       ${included ? `<p><b>${H("lbl_included", "Included")}:</b> ${esc(included)}.</p>` : ""}
       ${next ? p("next_dep", "Next group departure: {date} ({n} seats).", { date: fmtDate(next.date), n: next.seats }) : ""}`,
     [[`open:${x.id}`, C("btn_open_page", "Open trek page")], [`dates:${x.id}`, C("btn_all_dates2", "All dates")], [`book:${x.id}`, C("btn_book_this", "Book this trek")], ...back]);
