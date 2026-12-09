@@ -997,3 +997,15 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 [dir="rtl"] .dr__days .qa button { text-align: right; }
 .dr__days .qa button span { min-width: 0; overflow-wrap: anywhere; }
 .dr__days .qa__a p, .dr__day--plain .dr__day-t { overflow-wrap: anywhere; }
+/* open day: details clamp to two lines, then "Read more" / "Show less" */
+.dr__days .qa__a p.dr__day-d { margin: 0 0 .4rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.dr__days .qa__a p.dr__day-d:last-child { margin-bottom: 1.1rem; }
+.dr__day.is-full p.dr__day-d { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
+.dr__more { display: inline-block; margin: 0 0 1.1rem; padding: 0; border: 0; background: none; cursor: pointer; font: 600 13px var(--font); color: #9a6a2c; letter-spacing: .02em; }
+.dr__more[hidden] { display: none; }
+.dr__more::after { content: " ↓"; }
+.dr__day.is-full .dr__more::after { content: " ↑"; }
+.dr__more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.dr__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.dr__days .qa button.dr__more { width: auto; display: inline-flex; justify-content: flex-start; gap: .3rem; align-items: center; padding: 0; margin: 0 0 1.1rem; font: 600 13px/1.4 var(--font); color: #9a6a2c; letter-spacing: .02em; }
+.dr__days .qa button.dr__more[hidden] { display: none; }

@@ -87,7 +87,7 @@ return [
                 ['name' => 'gallery', 'label' => 'Gallery images', 'type' => 'gallery'],
 
                 ['section' => 'Highlights & itinerary', 'name' => 'highlights', 'label' => 'Highlights', 'type' => 'lines', 'tr' => true, 'help' => 'One highlight per line.'],
-                ['name' => 'itinerary', 'label' => 'Itinerary (day by day)', 'type' => 'days', 'tr' => true, 'add' => 'Add a day', 'help' => 'One row per day (or range of days), like a question and answer: the title (e.g. "Day 1: Arrive in Kathmandu") and the details. On the website each day opens and closes like the FAQ (+ / −): the title is shown, and the details open when clicked. Add as many days as you need; use the arrows to change the order.', 'fields' => [
+                ['name' => 'itinerary', 'label' => 'Itinerary (day by day)', 'type' => 'days', 'tr' => true, 'add' => 'Add a day', 'help' => 'One row per day (or range of days), like a question and answer: the title (e.g. "Day 1: Arrive in Kathmandu") and the details. On the website each day opens and closes like the FAQ (+ / −): the title is shown, and the details open when clicked, showing two lines with a "Read more" button when longer. Add as many days as you need; use the arrows to change the order.', 'fields' => [
                     ['name' => 'title', 'label' => 'Day title', 'type' => 'text', 'tr' => true, 'placeholder' => 'e.g. Day 1: Arrive in Kathmandu'],
                     ['name' => 'details', 'label' => 'Details', 'type' => 'textarea', 'tr' => true, 'placeholder' => 'What happens that day: route, walking time, altitude, overnight…'],
                 ]],
@@ -506,6 +506,8 @@ return [
             'trek.tab_itinerary' => 'Section tab: itinerary',
             'trek.tab_departures' => 'Section tab: group departures',
             'trek.sections' => 'Section tabs (name read by screen readers)',
+            'trek.read_more' => 'Itinerary: read more',
+            'trek.read_less' => 'Itinerary: show less',
             'trek.gallery' => 'Heading: gallery',
             'trek.included' => 'Heading: included',
             'trek.excluded' => 'Heading: not included',

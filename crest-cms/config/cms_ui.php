@@ -97,6 +97,8 @@ return [
         'trek.tab_itinerary' => 'Itinerary',
         'trek.tab_departures' => 'Departures',
         'trek.sections' => 'Trek sections',
+        'trek.read_more' => 'Read more',
+        'trek.read_less' => 'Show less',
         'trek.gallery' => 'Gallery',
         'trek.included' => 'Included',
         'trek.excluded' => 'Not included',

@@ -247,7 +247,7 @@ function openTrek(id) {
     days.length && ["itinerary", t("trek.itinerary", "Itinerary at a glance"), `<div class="dr__days">${days.map((d, i) => d.details
       ? `<div class="qa dr__day ${i === 0 ? "is-open" : ""}">
         <button type="button" aria-expanded="${i === 0}" aria-controls="dr-day-${i}"><span>${esc(d.title)}</span><i aria-hidden="true"></i></button>
-        <div class="qa__a" id="dr-day-${i}" role="region"><div><p>${esc(d.details)}</p></div></div>
+        <div class="qa__a" id="dr-day-${i}" role="region"><div><p class="dr__day-d">${esc(d.details)}</p><button type="button" class="dr__more" aria-expanded="false" hidden>${esc(t("trek.read_more", "Read more"))}</button></div></div>
       </div>`
       : `<div class="qa dr__day dr__day--plain"><p class="dr__day-t">${esc(d.title)}</p></div>`).join("")}</div>`],
     ["included", t("trek.included", "Included"), included],
@@ -329,6 +329,15 @@ drawerBody.addEventListener("click", (e) => {
     else drTween = gsap.to(drPanel, { scrollTop: y, duration: 0.9, ease: "power3.inOut" });
     return;
   }
+  // inside an open day: two lines, then "Read more" / "Show less"
+  const more = e.target.closest(".dr__more");
+  if (more) {
+    const day = more.closest(".dr__day");
+    const full = day.classList.toggle("is-full");
+    more.setAttribute("aria-expanded", String(full));
+    more.textContent = full ? t("trek.read_less", "Show less") : t("trek.read_more", "Read more");
+    return;
+  }
   // itinerary days open and close like the FAQ
   const dayBtn = e.target.closest(".dr__day > button");
   if (dayBtn) {
@@ -338,7 +347,14 @@ drawerBody.addEventListener("click", (e) => {
   }
 });
 function initTrekPanel() {
-  requestAnimationFrame(drSpy);
+  requestAnimationFrame(() => {
+    // "Read more" only where the details run longer than two lines
+    $$(".dr__day-d", drawerBody).forEach((d) => {
+      const btn = d.nextElementSibling;
+      if (btn?.classList.contains("dr__more")) btn.hidden = d.scrollHeight <= d.clientHeight + 2;
+    });
+    drSpy();
+  });
 }
 function showDrawer() {
   if (!drawer.classList.contains("is-open")) lastFocus = document.activeElement;
