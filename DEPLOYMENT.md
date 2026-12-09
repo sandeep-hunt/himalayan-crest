@@ -161,4 +161,5 @@ and overwrite content edited in the admin.
 - `composer install` (with dev tools) needs PHP **8.3** because of `laravel/pint`. On PHP 8.2 use
   `composer install --ignore-platform-req=php`; pint is a formatter and not part of the deployed app.
 - Local setup and the admin features are described in [crest-cms/README.md](crest-cms/README.md).
-- `crest-cms.zip` in the repo root is an old manual export, not a deploy package; use `scripts/build-deploy.sh`.
+- Don't commit zips or exports to the repo: make upload packages with `scripts/build-deploy.sh` (they go to the
+  git-ignored `deploy/` folder).
