@@ -3,7 +3,7 @@ import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TREKS, FAQS, GUIDES, POSTS, VIDEOS, REELS } from "./data.js";
-import { fmt, trekById, matchesFilter, filterLabel, upcoming, fmtDate } from "./treks.js";
+import { fmt, trekById, matchesFilter, filterLabel, upcoming, fmtDate, dayRows } from "./treks.js";
 import { renderMenus } from "./menu.js";
 import { initChat } from "./chat.js";
 import { CMS, loadContent, t, img, esc, md, fetchDoc, setLang } from "./cms.js";
@@ -238,6 +238,29 @@ function openTrek(id) {
   const deps = upcoming(id).slice(0, 6);
   const fact = (label, value) => (value || value === 0 ? `<div><span>${esc(label)}</span><strong>${esc(value)}</strong></div>` : "");
   const catLabel = { popular: t("cat.popular", "Popular treks"), peak: t("cat.peak", "Peak climbing"), cultural: t("cat.cultural", "Cultural tours"), short: t("cat.short", "Short treks") }[x.cat];
+  const days = dayRows(x.itinerary);
+  // sections of the trek panel; each one gets a tab in the sticky bar (only when it has content)
+  const parts = [
+    x.months?.length && ["months", t("trek.best_months", "Best months"), `<ul class="dr__months">${MONTH_NAMES.map((m, i) => `<li class="${x.months.includes(i + 1) ? "is-on" : ""}">${esc(m)}</li>`).join("")}</ul>`],
+    x.highlights.length && ["highlights", t("trek.highlights", "Highlights"), `<ul class="dr__hl">${list(x.highlights)}</ul>`],
+    x.gallery?.length && ["gallery", t("trek.gallery", "Gallery"), `<div class="dr__gallery">${x.gallery.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy" /></a>`).join("")}</div>`],
+    days.length && ["itinerary", t("trek.itinerary", "Itinerary at a glance"), `<div class="dr__days">${days.map((d, i) => d.details
+      ? `<div class="qa dr__day ${i === 0 ? "is-open" : ""}">
+        <button type="button" aria-expanded="${i === 0}" aria-controls="dr-day-${i}"><span>${esc(d.title)}</span><i aria-hidden="true"></i></button>
+        <div class="qa__a" id="dr-day-${i}" role="region"><div><p>${esc(d.details)}</p></div></div>
+      </div>`
+      : `<div class="qa dr__day dr__day--plain"><p class="dr__day-t">${esc(d.title)}</p></div>`).join("")}</div>`],
+    ["included", t("trek.included", "Included"), included],
+    x.exclusions?.length && ["excluded", t("trek.excluded", "Not included"), `<ul class="dr__exc">${list(x.exclusions)}</ul>`],
+    ["departures", t("trek.departures", "Fixed group departures"), deps.length ? `<ul class="dr__deps">${deps.map((d) => `<li>
+          <strong>${esc(fmtDate(d.date, { weekday: "short", day: "numeric", month: "long", year: "numeric" }))}</strong>
+          <span class="${d.seats <= 3 ? "low" : ""}">${esc(d.seats <= 3 ? t("menu.seats_low", "only {n} seats left", { n: d.seats }) : t("menu.seats_open", "{n} seats open", { n: d.seats }))}</span>
+          <button class="btn btn--outline dr__join" data-join="${esc(x.id)}@${esc(d.date)}">${esc(t("trek.join", "Join"))}</button></li>`).join("")}</ul>`
+      : `<p class="dr__note">${esc(t("trek.private", "Runs privately on any date."))}</p>`],
+  ].filter(Boolean);
+  const tabLabel = { itinerary: t("trek.tab_itinerary", "Itinerary"), departures: t("trek.tab_departures", "Departures") };
+  const sections = parts.map(([id, title, html]) => `<section class="dr__sec" id="dr-${id}" data-dr-sec="${id}"><h4>${esc(title)}</h4>${html}</section>`).join("");
+  const tabs = parts.length > 1 ? `<nav class="dr__tabs" aria-label="${esc(t("trek.sections", "Trek sections"))}"><div class="dr__tabs-in">${parts.map(([id, title]) => `<button type="button" data-dr-tab="${id}">${esc(tabLabel[id] || title)}</button>`).join("")}</div></nav>` : "";
   drawerBody.innerHTML = `
     <div class="dr__hero"><img src="${esc(img(x.img))}" alt="" />
       <div class="dr__hero-text">
@@ -245,6 +268,7 @@ function openTrek(id) {
         <h3 id="drawer-title">${esc(x.name)}</h3>
       </div>
     </div>
+    ${tabs}
     <div class="dr__body">
       <p style="margin:0;font-size:17px">${esc(x.summary)}</p>
       <div class="dr__facts">
@@ -257,25 +281,64 @@ function openTrek(id) {
         ${fact(t("trek.season", "Best season"), x.season)}
         ${fact(t("trek.price", "Price from"), `${t("trek.currency", "USD")} ${fmt(x.price)}`)}
       </div>
-      ${x.months?.length ? `<div><h4>${esc(t("trek.best_months", "Best months"))}</h4><ul class="dr__months">${MONTH_NAMES.map((m, i) => `<li class="${x.months.includes(i + 1) ? "is-on" : ""}">${esc(m)}</li>`).join("")}</ul></div>` : ""}
-      ${x.highlights.length ? `<div><h4>${esc(t("trek.highlights", "Highlights"))}</h4><ul class="dr__hl">${list(x.highlights)}</ul></div>` : ""}
-      ${x.gallery?.length ? `<div><h4>${esc(t("trek.gallery", "Gallery"))}</h4><div class="dr__gallery">${x.gallery.map((g) => `<a href="${esc(g)}" target="_blank" rel="noopener"><img src="${esc(g)}" alt="" loading="lazy" /></a>`).join("")}</div></div>` : ""}
-      ${x.itinerary.length ? `<div><h4>${esc(t("trek.itinerary", "Itinerary at a glance"))}</h4><ul class="dr__it">${list(x.itinerary)}</ul></div>` : ""}
-      <div><h4>${esc(t("trek.included", "Included"))}</h4>${included}</div>
-      ${x.exclusions?.length ? `<div><h4>${esc(t("trek.excluded", "Not included"))}</h4><ul class="dr__exc">${list(x.exclusions)}</ul></div>` : ""}
-      <div><h4>${esc(t("trek.departures", "Fixed group departures"))}</h4>
-        ${deps.length ? `<ul class="dr__deps">${deps.map((d) => `<li>
-          <strong>${esc(fmtDate(d.date, { weekday: "short", day: "numeric", month: "long", year: "numeric" }))}</strong>
-          <span class="${d.seats <= 3 ? "low" : ""}">${esc(d.seats <= 3 ? t("menu.seats_low", "only {n} seats left", { n: d.seats }) : t("menu.seats_open", "{n} seats open", { n: d.seats }))}</span>
-          <button class="btn btn--outline dr__join" data-join="${esc(x.id)}@${esc(d.date)}">${esc(t("trek.join", "Join"))}</button></li>`).join("")}</ul>`
-          : `<p class="dr__note">${esc(t("trek.private", "Runs privately on any date."))}</p>`}
-      </div>
+      ${sections}
     </div>
     <div class="dr__cta">
       <span class="trek__price">${esc(t("trek.from", "From"))} <strong>${esc(t("trek.currency", "USD"))} ${fmt(x.price)}</strong></span>
       <button class="btn btn--primary" data-enquire="${esc(x.id)}">${esc(t("trek.enquire", "Enquire about this trek"))} →</button>
     </div>`;
   showDrawer();
+  initTrekPanel();
+}
+// Trek panel: sticky section tabs (smooth scroll + active tab) and "Read more" on long itinerary days
+const drPanel = $(".drawer__panel", drawer);
+let drTween = null;
+function drTabsH() { return $(".dr__tabs", drawerBody)?.offsetHeight || 0; }
+function drSpy() {
+  const tabs = $(".dr__tabs", drawerBody);
+  if (!tabs) return;
+  const top = drPanel.getBoundingClientRect().top;
+  tabs.classList.toggle("is-stuck", tabs.getBoundingClientRect().top <= top + 1);
+  const line = top + drTabsH() + 48;
+  const secs = $$("[data-dr-sec]", drawerBody);
+  let cur = null;
+  secs.forEach((sec) => { if (sec.getBoundingClientRect().top <= line) cur = sec.dataset.drSec; });
+  // at the very end of the panel the last section counts as reached
+  if (drPanel.scrollTop > 0 && drPanel.scrollTop + drPanel.clientHeight >= drPanel.scrollHeight - 4) cur = secs.at(-1)?.dataset.drSec || cur;
+  $$("[data-dr-tab]", tabs).forEach((a) => {
+    const on = a.dataset.drTab === cur;
+    if (on && !a.classList.contains("is-active")) {
+      const row = a.parentElement;
+      row.scrollTo({ left: a.offsetLeft - (row.clientWidth - a.offsetWidth) / 2, behavior: REDUCED ? "auto" : "smooth" });
+    }
+    a.classList.toggle("is-active", on);
+    if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+  });
+}
+drPanel.addEventListener("scroll", drSpy, { passive: true });
+["wheel", "touchstart", "keydown"].forEach((ev) => drPanel.addEventListener(ev, () => drTween?.kill(), { passive: true }));
+drawerBody.addEventListener("click", (e) => {
+  const tab = e.target.closest("[data-dr-tab]");
+  if (tab) {
+    e.preventDefault();
+    const sec = $(`[data-dr-sec="${tab.dataset.drTab}"]`, drawerBody);
+    if (!sec) return;
+    const y = Math.max(0, drPanel.scrollTop + sec.getBoundingClientRect().top - drPanel.getBoundingClientRect().top - drTabsH() - 14);
+    drTween?.kill();
+    if (REDUCED) drPanel.scrollTop = y;
+    else drTween = gsap.to(drPanel, { scrollTop: y, duration: 0.9, ease: "power3.inOut" });
+    return;
+  }
+  // itinerary days open and close like the FAQ
+  const dayBtn = e.target.closest(".dr__day > button");
+  if (dayBtn) {
+    const day = dayBtn.parentElement, open = !day.classList.contains("is-open");
+    day.classList.toggle("is-open", open);
+    dayBtn.setAttribute("aria-expanded", String(open));
+  }
+});
+function initTrekPanel() {
+  requestAnimationFrame(drSpy);
 }
 function showDrawer() {
   if (!drawer.classList.contains("is-open")) lastFocus = document.activeElement;

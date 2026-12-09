@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>@yield('title', 'Dashboard') · Crest Himalaya CMS</title>
   @include('admin.partials.favicon')
-  <link rel="stylesheet" href="{{ asset('cms-assets/admin.css') }}?v=21" />
+  <link rel="stylesheet" href="{{ asset('cms-assets/admin.css') }}?v=22" />
 </head>
 <body>
 @php
@@ -78,6 +78,6 @@
     </main>
   </div>
 </div>
-<script src="{{ asset('cms-assets/admin.js') }}?v=34" defer></script>
+<script src="{{ asset('cms-assets/admin.js') }}?v=35" defer></script>
 </body>
 </html>

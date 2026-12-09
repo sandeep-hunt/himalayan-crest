@@ -42,6 +42,62 @@
     show("en");
   }
 
+  // "days" fields (trek itinerary): add / remove / reorder rows; inputs are renumbered so the
+  // saved order is the order on screen. New rows are translated on Save like every English field.
+  $$("[data-days]").forEach((box) => {
+    const key = box.dataset.days;
+    const nameBase = key.split(".").reduce((a, p, i) => (i ? `${a}[${p}]` : p), "");
+    const idBase = "f_" + key.replace(/[.[\]]/g, "_") + "_";
+    const list = box.querySelector("[data-days-list]");
+    const tpl = box.querySelector("[data-days-template]");
+    const rows = () => $$(":scope > [data-day-row]", list);
+    const renumber = () => {
+      rows().forEach((row, n) => {
+        row.querySelector("[data-day-n]").textContent = n + 1;
+        row.querySelector('[data-day-move="-1"]').disabled = n === 0;
+        row.querySelector('[data-day-move="1"]').disabled = n === rows().length - 1;
+        $$("[name]", row).forEach((el) => {
+          if (el.name.startsWith(nameBase + "[")) el.name = nameBase + "[" + el.name.slice(nameBase.length + 1).replace(/^(__N__|\d+)\]/, `${n}]`);
+        });
+        $$("[id], label[for]", row).forEach((el) => {
+          const attr = el.tagName === "LABEL" ? "htmlFor" : "id";
+          if (el[attr].startsWith(idBase)) el[attr] = idBase + el[attr].slice(idBase.length).replace(/^(__N__|\d+)/, n);
+        });
+      });
+      box.querySelector("[data-days-empty]").hidden = rows().length > 0;
+    };
+    box.addEventListener("click", (e) => {
+      if (e.target.closest("[data-days-add]")) {
+        list.append(tpl.content.cloneNode(true));
+        renumber();
+        const row = rows().at(-1);
+        row.querySelector('.tr-pane[data-locale="en"] input, .tr-pane[data-locale="en"] textarea')?.focus();
+        box.closest("form")?.dispatchEvent(new Event("change"));
+        return;
+      }
+      const row = e.target.closest("[data-day-row]");
+      if (!row) return;
+      if (e.target.closest("[data-day-remove]")) {
+        const filled = $$('.tr-pane[data-locale="en"] input, .tr-pane[data-locale="en"] textarea', row).some((el) => el.value.trim() !== "");
+        if (filled && !window.confirm("Remove this day? Its text in every language is removed when you save.")) return;
+        row.remove();
+        renumber();
+        box.closest("form")?.dispatchEvent(new Event("change"));
+        return;
+      }
+      const move = e.target.closest("[data-day-move]");
+      if (move) {
+        const sib = move.dataset.dayMove === "-1" ? row.previousElementSibling : row.nextElementSibling;
+        if (!sib) return;
+        if (move.dataset.dayMove === "-1") sib.before(row); else sib.after(row);
+        renumber();
+        move.focus();
+        box.closest("form")?.dispatchEvent(new Event("change"));
+      }
+    });
+    renumber();
+  });
+
   // Image preview before upload
   document.addEventListener("change", (e) => {
     const input = e.target.closest("input[type=file][data-preview]");

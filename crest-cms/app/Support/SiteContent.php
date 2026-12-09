@@ -238,7 +238,7 @@ class SiteContent
             'tags' => array_values((array) $t->tags),
             'summary' => $t->tr('summary', $l) ?? '',
             'highlights' => array_values((array) ($t->tr('highlights', $l) ?? [])),
-            'itinerary' => array_values((array) ($t->tr('itinerary', $l) ?? [])),
+            'itinerary' => Fields::days((array) $t->itinerary, $l),
             'inclusions' => array_values($inclusions),
             'exclusions' => array_values((array) ($t->tr('exclusions', $l) ?? [])),
             'featured' => $t->is_featured,

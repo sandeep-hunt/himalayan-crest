@@ -41,3 +41,14 @@ export function upcoming(trekId) {
 // Dates follow the visitor's chosen website language
 // dates, months and years stay in English on every language (client decision)
 export const fmtDate = (iso, opts = { day: "numeric", month: "short", year: "numeric" }) => new Date(iso + "T00:00:00").toLocaleDateString("en-GB", opts);
+
+// Itinerary rows: { title, details }. Older content stored one line per day ("Day 1: Arrive Kathmandu").
+export function dayRows(list) {
+  return (list || []).map((d) => {
+    if (typeof d === "string") {
+      const m = d.match(/^\s*([^:]{1,40}):\s*(.+)$/);
+      return m ? { title: m[1].trim(), details: m[2].trim() } : { title: d.trim(), details: "" };
+    }
+    return { title: String(d?.title || "").trim(), details: String(d?.details || "").trim() };
+  }).filter((r) => r.title || r.details);
+}
