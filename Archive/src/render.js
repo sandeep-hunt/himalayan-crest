@@ -155,7 +155,7 @@ function renderTeam() {
       <h3>${esc(m.name)}</h3>
       ${m.experience ? `<p class="crew-card__xp">${esc(m.experience)}</p>` : ""}
       ${m.regions ? `<p>${esc(m.regions)}</p>` : ""}
-      ${m.bio ? `<p class="crew-card__bio">${esc(m.bio)}</p>` : ""}
+      ${m.bio ? `<p class="crew-card__bio" data-lenis-prevent>${esc(m.bio)}</p>` : ""}
     </article>`).join("");
   $("#crew-n").textContent = String(CMS.team.length).padStart(2, "0");
 }

@@ -1080,3 +1080,16 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
   .guide h3 { font-size: 1.02rem; }
   .guide p { font-size: 13.5px; }
 }
+/* team cards (pinned desktop scene): long bios made a card taller than the screen, so its top (under the
+   fixed header) and bottom were cut off. The card now always fits between the header and the bottom of the
+   screen; only the bio scrolls when it is still too long (data-lenis-prevent in render.js lets the wheel scroll it). */
+.crew:not(.crew--static) .crew-card {
+  top: calc(50% + 2.5rem); width: min(520px, 100%); max-height: calc(100vh - 8rem); max-height: calc(100svh - 8rem);
+  display: flex; flex-direction: column; padding: 1.8rem 2rem;
+}
+.crew:not(.crew--static) .crew-card > * { flex-shrink: 0; }
+.crew:not(.crew--static) .crew-card__photo { width: 76px; height: 76px; margin-bottom: .9rem; }
+.crew:not(.crew--static) .crew-card .crew-card__bio {
+  flex: 1 1 auto; min-height: 3rem; overflow-y: auto; padding: 0 .6rem 1.2rem 0; scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 2rem), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 2rem), transparent);
+}
