@@ -69,7 +69,7 @@ export const TREKS = [
     itinerary: ["Day 1: Arrive Kathmandu", "Day 2: Drive to Syabrubesi", "Days 3 to 5: Lama Hotel, Langtang, Kyanjin", "Day 6: Tserko Ri sunrise", "Days 7 to 8: Descend to Syabrubesi", "Days 9 to 10: Kathmandu, departure"],
   },
   {
-    id: "island", name: "Island Peak Climb", cat: "peak", badge: "", area: "Everest region", level: "Challenging",
+    id: "island", name: "Island Peak (Imja Tse) Climb", cat: "peak", badge: "", area: "Everest region", level: "Challenging",
     days: 16, alt: "6,189 m", grade: "Strenuous", price: 2450, img: "island-peak.jpg",
     region: "Khumbu", start: "Lukla", season: "Apr to May, Oct to Nov",
     months: [4, 5, 10, 11], tags: [],
@@ -181,14 +181,14 @@ export const FAQS = [
 
 // "Before You Trek" cards (from Figma). PLACEHOLDER LINKS: point each `href` at its guide page once written.
 export const GUIDES = [
-  { icon: "plane", t: "Nepal Visa", d: "Everything you need to know about arriving in Nepal.", href: "#" },
-  { icon: "sun", t: "Best Time to Trek", d: "Choose the right season for your journey.", href: "#" },
-  { icon: "pack", t: "Packing List", d: "What to bring, and what to leave behind.", href: "#" },
-  { icon: "peak", t: "Altitude & Acclimatization", d: "Understanding high altitude safely.", href: "#" },
-  { icon: "shield", t: "Travel Insurance", d: "The coverage every trekker needs.", href: "#" },
-  { icon: "permit", t: "Trekking Permits", d: "A complete guide to Nepal's permit system.", href: "#" },
-  { icon: "pin", t: "Getting to Nepal", d: "Flights, airport and Kathmandu.", href: "#" },
-  { icon: "card", t: "Money & SIM Cards", d: "Practical info for your arrival.", href: "#" },
+  { icon: "plane", t: "Nepal Visa", img: "prayer-flags.jpg", d: "Everything you need to know about arriving in Nepal.", href: "#" },
+  { icon: "sun", t: "Best Time to Trek", img: "gokyo-valley.jpg", d: "Choose the right season for your journey.", href: "#" },
+  { icon: "pack", t: "Packing List", img: "ebc-trekkers.jpg", d: "What to bring, and what to leave behind.", href: "#" },
+  { icon: "peak", t: "Altitude & Acclimatization", img: "mera-sunrise.jpg", d: "Understanding high altitude safely.", href: "#" },
+  { icon: "shield", t: "Travel Insurance", img: "langtang.jpg", d: "The coverage every trekker needs.", href: "#" },
+  { icon: "permit", t: "Trekking Permits", img: "mustang.jpg", d: "A complete guide to Nepal's permit system.", href: "#" },
+  { icon: "pin", t: "Getting to Nepal", img: "poon-hill.jpg", d: "Flights, airport and Kathmandu.", href: "#" },
+  { icon: "card", t: "Money & SIM Cards", img: "namche.jpg", d: "Practical info for your arrival.", href: "#" },
 ];
 
 // Blog cards (content from Figma). PLACEHOLDER: swap `href` and `img` for the real posts.
@@ -237,14 +237,29 @@ export const MENU = [
     ], cta: { t: "View All Treks", k: "menu.view_all", filter: "all" } },
   ] },
   { label: "Peak Climbing", lk: "menu.peak", peaks: true, links: [
+    { t: "Lobuche East", d: "6,119 m · Ask our team", plan: "I'm interested in climbing Lobuche East." },
     { t: "All peak climbs", k: "menu.all_peaks", filter: "peak" }, { t: "Bigger expeditions", k: "menu.expeditions", d: "Ask our team", dk: "menu.ask_team", chat: "expeditions" },
   ] },
-  { label: "Tours", lk: "menu.tours", links: [
-    { t: "Kathmandu Heritage Tour", k: "menu.tour.kathmandu", d: "Temples, stupas and old Durbar squares", dk: "menu.tour.kathmandu_d", plan: "I'm interested in the Kathmandu Heritage Tour." },
-    { t: "Pokhara Lakeside Escape", k: "menu.tour.pokhara", d: "Lakes, sunrise views and paragliding", dk: "menu.tour.pokhara_d", plan: "I'm interested in a Pokhara lakeside tour." },
-    { t: "Chitwan Jungle Safari", k: "menu.tour.chitwan", d: "Rhinos, elephants and river trips", dk: "menu.tour.chitwan_d", plan: "I'm interested in a Chitwan jungle safari." },
-    { t: "Lumbini Pilgrimage", k: "menu.tour.lumbini", d: "Birthplace of the Buddha", dk: "menu.tour.lumbini_d", plan: "I'm interested in a Lumbini tour." },
-    { t: "Cultural treks", k: "menu.tour.cultural", d: "Mustang, Langtang and more", dk: "menu.tour.cultural_d", filter: "cultural" },
+  { label: "Tours", lk: "menu.tours", mega: [
+    { title: "Tours", links: [
+      { t: "Kathmandu Heritage Tour", k: "menu.tour.kathmandu", d: "Temples, stupas and old Durbar squares", dk: "menu.tour.kathmandu_d", plan: "I'm interested in the Kathmandu Heritage Tour." },
+      { t: "Pokhara Lakeside Escape", k: "menu.tour.pokhara", d: "Lakes, sunrise views and paragliding", dk: "menu.tour.pokhara_d", plan: "I'm interested in a Pokhara lakeside tour." },
+      { t: "Chitwan Jungle Safari", k: "menu.tour.chitwan", d: "Rhinos, elephants and river trips", dk: "menu.tour.chitwan_d", plan: "I'm interested in a Chitwan jungle safari." },
+      { t: "Lumbini Pilgrimage", k: "menu.tour.lumbini", d: "Birthplace of the Buddha", dk: "menu.tour.lumbini_d", plan: "I'm interested in a Lumbini tour." },
+    ] },
+    { title: "Adventure on 2 Wheels", links: [
+      { t: "Upper Mustang / Lo Manthang Motorcycle Expedition", d: "Mustang Region", plan: "I'm interested in the Upper Mustang / Lo Manthang Motorcycle Expedition (motorcycle tour)." },
+      { t: "Manang Valley and Tilicho Lake Ride", d: "Annapurna & Manang Region", plan: "I'm interested in the Manang Valley and Tilicho Lake Ride (motorcycle tour)." },
+      { t: "Rara Lake Motorcycle Expedition", d: "Karnali Region", plan: "I'm interested in the Rara Lake Motorcycle Expedition (motorcycle tour)." },
+      { t: "Kathmandu, Bandipur, Pokhara and Chitwan Grand Ride", d: "Central Nepal", plan: "I'm interested in the Kathmandu, Bandipur, Pokhara and Chitwan Grand Ride (motorcycle tour)." },
+    ] },
+    { title: "Adventure on 4 Wheels", links: [
+      { t: "Kathmandu Heritage Tour", plan: "I'm interested in the Kathmandu Heritage Tour (jeep tour)." },
+      { t: "Upper Mustang / Lo Manthang Jeep Expedition", d: "Mustang Region", plan: "I'm interested in the Upper Mustang / Lo Manthang Jeep Expedition (jeep tour)." },
+      { t: "Manang Valley and Tilicho Lake Drive", d: "Annapurna & Manang Region", plan: "I'm interested in the Manang Valley and Tilicho Lake Drive (jeep tour)." },
+      { t: "Rara Lake Jeep Expedition", d: "Karnali Region", plan: "I'm interested in the Rara Lake Jeep Expedition (jeep tour)." },
+      { t: "Kathmandu, Bandipur, Pokhara and Chitwan Grand Drive", d: "Central Nepal", plan: "I'm interested in the Kathmandu, Bandipur, Pokhara and Chitwan Grand Drive (jeep tour)." },
+    ] },
   ] },
   { label: "Fixed Departures", lk: "menu.departures", departures: true },
   { label: "Travel Guide", lk: "menu.guide", guides: true, links: [

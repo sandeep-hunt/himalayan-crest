@@ -234,6 +234,8 @@ class SiteContent
             'area_en' => $t->tr('area', 'en') ?? '',
             'start' => $t->tr('start_point', $l) ?? '',
             'season' => $t->tr('season', $l) ?? '',
+            'group' => $t->tr('group_size', $l) ?? '',
+            'stay' => $t->tr('accommodation', $l) ?? '',
             'months' => array_map('intval', (array) $t->months),
             'tags' => array_values((array) $t->tags),
             'summary' => $t->tr('summary', $l) ?? '',

@@ -20,10 +20,8 @@ const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const IMG = (n) => `${import.meta.env.BASE_URL}img/clouds/${n}.webp`;
 
 // where the cloud bands go: [section selector, edge]
+// (client feedback, 3rd edition: no clouds at the bottom of the hero; the team and stories are light sections now)
 const SEAMS = [
-  ["#hero", "bottom"],
-  ["#crew", "top"], ["#crew", "bottom"],
-  ["#stories", "top"], ["#stories", "bottom"],
   ["#start", "top"],
 ];
 // light sections that get a drifting cloud puff: [selector, side, top %, image]

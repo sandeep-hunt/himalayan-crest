@@ -59,7 +59,7 @@ function apply(d) {
   CHAT_DATA.faqs = d.chat?.faqs ? d.chat.faqs : null;
   replace(DEPARTURES, (d.departures || []).filter((x) => TREKS.some((t) => t.id === x.trek)));
   replace(FAQS, d.faqs || []);
-  replace(GUIDES, (d.guides || []).map((g) => ({ icon: g.icon, t: g.title, d: g.summary || "", href: "#", slug: g.slug, doc: g.has_content })));
+  replace(GUIDES, (d.guides || []).map((g) => ({ icon: g.icon, t: g.title, d: g.summary || "", img: g.img || "", href: "#", slug: g.slug, doc: g.has_content })));
   replace(POSTS, (d.posts || []).map((p) => ({ cat: p.cat || "", date: p.date, title: p.title, excerpt: p.excerpt || "", img: p.img, href: "#", slug: p.slug, doc: p.has_content })));
   replace(VIDEOS, (d.videos || []).filter((v) => v.type === "video"));
   replace(REELS, (d.videos || []).filter((v) => v.type === "reel"));

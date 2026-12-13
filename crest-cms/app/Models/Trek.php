@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Trek extends CmsModel
 {
     public array $translatable = [
-        'name', 'badge', 'summary', 'difficulty', 'grade', 'area', 'region', 'start_point', 'season',
+        'name', 'badge', 'summary', 'difficulty', 'grade', 'area', 'region', 'start_point', 'season', 'group_size', 'accommodation',
         'highlights', 'inclusions', 'exclusions',
     ];
 

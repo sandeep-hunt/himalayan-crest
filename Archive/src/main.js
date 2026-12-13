@@ -274,12 +274,13 @@ function openTrek(id) {
       <div class="dr__facts">
         ${fact(t("trek.duration", "Duration"), `${x.days} ${t("trek.days_lower", "days")}`)}
         ${fact(t("trek.max_altitude", "Max altitude"), x.alt)}
-        ${fact(t("trek.difficulty", "Difficulty"), x.level)}
+        ${fact(t("trek.group_size", "Group size"), x.group || "1-15")}
         ${fact(t("trek.grade", "Grade"), x.grade !== x.level ? x.grade : "")}
         ${fact(t("trek.region", "Region"), x.region)}
         ${fact(t("trek.starts", "Starts in"), x.start)}
         ${fact(t("trek.season", "Best season"), x.season)}
         ${fact(t("trek.price", "Price from"), `${t("trek.currency", "USD")} ${fmt(x.price)}`)}
+        ${fact(t("trek.accommodation", "Accommodation"), x.stay || "Teahouses/ Hotel")}
       </div>
       ${sections}
     </div>
@@ -539,9 +540,13 @@ const GUIDE_ICON = {
 };
 // CMS guides/articles with content open in the side panel (data-doc); others keep their link
 $("#guides").innerHTML = GUIDES.map((g) => `
-  <a class="guide" href="${esc(g.href)}" ${g.doc ? `data-doc="guides:${esc(g.slug)}"` : ""}>
-    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${GUIDE_ICON[g.icon] || GUIDE_ICON.pin}</svg>
-    <h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>
+  <a class="guide ${g.img ? "guide--photo" : ""}" href="${esc(g.href)}" ${g.doc ? `data-doc="guides:${esc(g.slug)}"` : ""}>
+    ${g.img ? `<span class="guide__media"><img src="${esc(img(g.img))}" alt="" loading="lazy" /></span>` : ""}
+    <span class="guide__body">
+      <span class="guide__ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${GUIDE_ICON[g.icon] || GUIDE_ICON.pin}</svg></span>
+      <h3>${esc(g.t)}</h3><p>${esc(g.d)}</p>
+      <span class="guide__more">${esc(t("prepare.read", "Read guide"))} <span aria-hidden="true">→</span></span>
+    </span>
   </a>`).join("");
 
 // ---------- 8. blog (latest 3 on the homepage) ----------

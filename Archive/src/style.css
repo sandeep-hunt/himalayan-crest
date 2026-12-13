@@ -94,7 +94,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 .loader__inner { display: grid; justify-items: center; gap: 1rem; }
 .loader__mark { width: 74px; color: var(--ink); --peak: var(--accent); overflow: visible; }
-.loader__mark path:first-child { stroke-dasharray: 340; stroke-dashoffset: 340; animation: draw 1.3s var(--ease) .1s forwards; }
+.loader__mark path:first-child { stroke-dasharray: 360; stroke-dashoffset: 360; animation: draw 1.3s var(--ease) .1s forwards; }
 .loader__mark path:last-child { opacity: 0; transform: translateY(10px); transform-box: fill-box; animation: peakUp .9s var(--ease) .75s forwards; }
 .loader__word { font: 500 14px var(--font-label); letter-spacing: 1.1em; margin-right: -.45em; color: var(--ink); opacity: 0; animation: wordIn 1.4s var(--ease) .55s forwards; }
 .loader__bar { position: relative; width: 132px; height: 1px; margin-top: .9rem; background: rgba(13, 27, 42, .12); overflow: hidden; }
@@ -126,7 +126,7 @@ html.lenis, html.lenis body { height: auto; }
 .nav.is-solid { background: rgba(13, 27, 42, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding-top: .7rem; padding-bottom: .7rem; border-bottom: 1px solid var(--line); }
 .nav.is-hidden { transform: translateY(-100%); }
 .brand { display: flex; align-items: center; gap: .8rem; text-decoration: none; color: var(--text); }
-.brand__mark { width: 34px; height: 38px; color: var(--paper); --peak: var(--stone); }
+.brand__mark { width: 34px; height: 41px; color: var(--paper); --peak: #ece2d0; }
 .brand__text { display: grid; line-height: 1; }
 .brand__name { font: 500 15px var(--font-label); letter-spacing: .2em; white-space: nowrap; }
 .brand__sub { font: 500 8.5px var(--font-label); letter-spacing: .38em; opacity: .75; margin-top: 5px; }
@@ -480,7 +480,7 @@ html.lenis, html.lenis body { height: auto; }
 .footer__grid a:hover { color: var(--accent); }
 .footer__grid span { color: rgba(247, 245, 241, .75); }
 .footer h4 { font: 500 11px var(--font-label); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin: 0 0 .6rem; }
-.footer__mark { width: 58px; color: var(--paper); --peak: var(--stone); }
+.footer__mark { width: 58px; color: var(--paper); --peak: #ece2d0; }
 .footer__name { font: 500 20px var(--font-label); letter-spacing: .22em; margin: 1rem 0 .2rem; }
 .footer__sub { font: 500 10px var(--font-label); letter-spacing: .42em; color: var(--muted); margin: 0; }
 .footer__tag { font: italic 400 1.1rem var(--font-head); color: var(--stone); margin: 1.2rem 0 0; }
@@ -519,7 +519,7 @@ a.badge--assoc:hover { border-color: var(--accent); }
 .chat[hidden] { display: none; }
 @keyframes chatIn { from { opacity: 0; transform: translateY(16px) scale(.98); } }
 .chat__head { display: flex; align-items: center; gap: .7rem; padding: .9rem 1rem; background: var(--ink); color: var(--text); }
-.chat__mark { width: 30px; height: 33px; color: var(--paper); --peak: var(--stone); flex: 0 0 auto; }
+.chat__mark { width: 30px; height: 36px; color: var(--paper); --peak: #ece2d0; flex: 0 0 auto; }
 .chat__head div { flex: 1; min-width: 0; }
 .chat__head h2 { font: 500 15px var(--font); margin: 0; }
 .chat__head p { margin: 0; font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: .4rem; }
@@ -880,7 +880,6 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* hero: values row, dots and caption above the rising cloud */
 .hero .hero__values, .hero .hero__controls, .hero .hero__caption { z-index: 5; }
 /* photo sections: room for the cloud bands, so the clouds frame the content instead of covering it */
-.has-clouds .stories { padding-top: calc(clamp(6rem, 12vw, 11rem) + clamp(90px, 15vw, 240px)); padding-bottom: calc(clamp(6rem, 12vw, 11rem) + clamp(90px, 15vw, 240px)); }
 .has-clouds .closing { padding-top: calc(clamp(6rem, 12vw, 10rem) + clamp(90px, 15vw, 240px)); }
 /* soft mist under the cloud billows: the photo fades into the page instead of showing dark gaps */
 .seam__flip::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 75%; background: linear-gradient(0deg, var(--paper) 0%, rgba(242, 239, 234, .82) 38%, rgba(242, 239, 234, .35) 70%, rgba(242, 239, 234, 0) 100%); }
@@ -935,7 +934,7 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 @media (max-width: 350px) {
   .brand__sub { display: none; }
   .brand__name { font-size: 12.5px; letter-spacing: .1em; }
-  .brand__mark { width: 28px; height: 32px; }
+  .brand__mark { width: 28px; height: 34px; }
 }
 
 /* faded black-and-white photo between "Why Crest Himalaya" and the team: melts into the page at both edges */
@@ -950,27 +949,18 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 /* a veil of mist over the photo, like high-altitude haze */
 .why__band::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 40%, rgba(242, 239, 234, .05), rgba(242, 239, 234, .45) 75%); }
 /* the team section's clouds overlap the lower fade of the mountains: no empty strip between them */
-.has-clouds .why__band { margin-bottom: calc(clamp(190px, 24vw, 380px) * -0.5); }
 /* the team section's top clouds are shorter (and follow the screen height), so they end above its heading */
 /* the team section keeps tall, fluffy clouds at its top (like its bottom) and gets extra space above its
    content for them, so the clouds end before the heading; the pinned gallery starts after this space (main.js) */
-.has-clouds .crew { padding-top: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); padding-bottom: max(40px, calc(clamp(190px, 24vw, 380px) - 27vh + 40px)); }
-@media (max-width: 760px) { .has-clouds .why__band { margin-bottom: calc(clamp(140px, 42vw, 240px) * -0.25); } }
 /* the mountains sit above the team section's cloud edge, so their soft lower fade lies over it (no hard line) */
-.why.has-band { z-index: 6; }
-@media (max-width: 760px) { .has-clouds .crew { padding-top: clamp(90px, 30vw, 150px); padding-bottom: clamp(90px, 30vw, 150px); } }
 /* the team photo fades in at its top edge, so no line shows where it starts under the clouds */
 .has-clouds .crew__bg { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%); }
 /* "Full Journey Support" starts inside the solid lower part of the team section's cloud band (smaller gap) */
-.has-clouds .support { margin-top: calc(clamp(190px, 24vw, 380px) * -0.3); z-index: 5; }
-@media (max-width: 760px) { .has-clouds .support { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
 
 /* Faded peak band under Journey Support, blending into the Traveler Stories clouds */
 .support__band .why__band-img { background-position: center 28%; }
 
 /* Prepare sits on the solid base of the Traveler Stories bottom clouds (no empty gap) */
-.has-clouds .prepare { position: relative; z-index: 5; margin-top: calc(clamp(190px, 24vw, 380px) * -0.45); padding-top: clamp(1rem, 2vw, 2rem); }
-@media (max-width: 760px) { .has-clouds .prepare { margin-top: calc(clamp(140px, 42vw, 240px) * -0.3); } }
 
 /* Faded peak band under the FAQ, blending into the closing section clouds */
 .has-clouds .faq { position: relative; z-index: 6; }
@@ -1009,3 +999,84 @@ body.paused *, body.paused *::before, body.paused *::after { animation-play-stat
 .dr__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
 .dr__days .qa button.dr__more { width: auto; display: inline-flex; justify-content: flex-start; gap: .3rem; align-items: center; padding: 0; margin: 0 0 1.1rem; font: 600 13px/1.4 var(--font); color: #9a6a2c; letter-spacing: .02em; }
 .dr__days .qa button.dr__more[hidden] { display: none; }
+
+/* =====================================================================
+   Client feedback, 3rd edition
+   ===================================================================== */
+/* hero: no clouds at the bottom; the value badges sit on a clean white strip that runs into the intro */
+.hero__values { background: #fff; }
+.hero__shade { z-index: 2; }
+
+/* company intro: plain white, before "Find your next adventure" */
+.intro { position: relative; background: linear-gradient(180deg, #fff 0%, #fff 72%, var(--paper) 100%); padding: clamp(3rem, 6vw, 5.5rem) 0 clamp(2.5rem, 5vw, 4.5rem); text-align: center; }
+.intro__inner { max-width: 54rem; }
+.intro__title { margin: 0 auto 1.6rem; }
+.intro__text p { margin: 0 auto 1.1rem; max-width: 46em; font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.75; color: var(--ink-muted); }
+.intro__text p:first-child { font: 400 clamp(1.2rem, 1.9vw, 1.5rem)/1.55 var(--font-head); color: var(--ink); }
+.intro__text p:last-child { margin-bottom: 0; }
+.find { padding-top: clamp(1rem, 2vw, 1.8rem); }
+
+/* mountain filler bands: between Craft and Why, and between the team and Before You Trek */
+.craft.has-band .craft__band, .crew__band { margin-top: clamp(1rem, 3vw, 2.5rem); }
+.has-clouds .faq__band { margin-bottom: calc(clamp(190px, 24vw, 380px) * -0.5); }
+@media (max-width: 760px) { .has-clouds .faq__band { margin-bottom: calc(clamp(140px, 42vw, 240px) * -0.25); } }
+.why { padding-top: clamp(1rem, 2vw, 2rem); }
+.prepare { padding-top: clamp(1rem, 2vw, 2rem); }
+
+/* team: light, no dark theme over the photo */
+.crew { background: var(--paper); color: var(--ink); }
+.crew__bg { opacity: .55; filter: grayscale(.15) saturate(.85); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+.crew__bg::after { background: linear-gradient(90deg, var(--paper) 8%, rgba(242, 239, 234, .82) 45%, rgba(242, 239, 234, .5) 100%); }
+.crew .h2 { color: var(--ink); }
+.crew__count { color: var(--ink-muted); }
+.crew .crew-card { background: rgba(255, 255, 255, .88); border: 1px solid var(--line-dark); box-shadow: 0 24px 60px -30px rgba(13, 27, 42, .35); color: var(--ink); }
+.crew-card p { color: var(--ink-muted); }
+.crew-card .crew-card__xp { color: var(--ink); }
+.crew-card .crew-card__role { color: #9a6a2c; }
+.crew-card__monogram { border-color: rgba(13, 27, 42, .25); color: var(--ink); }
+.crew--static .crew__pin { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: clamp(1rem, 3vw, 2rem); }
+
+/* traveler stories: plain background, dark text, white cards */
+.stories { background: var(--paper); color: var(--ink); padding: clamp(2rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3.5rem); }
+.stories::after { display: none; }
+.quotes .quote { background: #fff; border: 1px solid var(--line-dark); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 18px 40px -30px rgba(13, 27, 42, .35); }
+.quotes .quote.is-active { background: #fff; border-color: rgba(var(--accent-rgb), .7); }
+.quotes .quote blockquote { color: var(--ink); }
+.quote__stars span { color: rgba(13, 27, 42, .18); }
+.quotes .quote figcaption { color: var(--ink); border-top-color: var(--line-dark); }
+.quote__who small { color: var(--ink-muted); }
+.quote__avatar--initials { background: var(--paper); color: var(--ink); }
+.stories .quotes__dots button { background: rgba(13, 27, 42, .18); }
+.stories .quotes__dots button[aria-current="true"] { background: var(--accent); }
+.stories .round-btn { color: var(--ink); border-color: rgba(13, 27, 42, .25); }
+
+/* closing: the Crest Himalaya logo instead of "Start here" */
+.closing__logo { display: grid; justify-items: center; gap: .35rem; margin-bottom: 1.6rem; }
+.closing__mark { width: 64px; height: 77px; color: var(--paper); --peak: #ece2d0; margin-bottom: .6rem; }
+.closing__brand { font: 500 clamp(1.1rem, 1.8vw, 1.35rem) var(--font-label); letter-spacing: .32em; color: var(--text); padding-left: .32em; }
+.closing__sub { font: 500 10px var(--font-label); letter-spacing: .42em; color: var(--stone); padding-left: .42em; }
+
+/* Before You Trek: photo cards, all the same structure and height */
+.guides { gap: 1.2rem; align-items: stretch; }
+.guide { padding: 0; gap: 0; overflow: hidden; height: 100%; }
+.guide__media { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--paper); }
+.guide__media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.1s var(--ease); }
+.guide:hover .guide__media img { transform: scale(1.06); }
+.guide__body { position: relative; display: flex; flex-direction: column; gap: .45rem; flex: 1; padding: 1.5rem 1.4rem 1.3rem; }
+.guide__ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--line-dark); box-shadow: 0 8px 20px -12px rgba(13, 27, 42, .35); }
+.guide--photo .guide__ico { position: absolute; top: -22px; left: 1.4rem; }
+.guide--photo .guide__body { padding-top: 1.9rem; }
+.guide .ico { width: 21px; height: 21px; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.guide h3 { margin: .2rem 0 0; font-size: 1.18rem; line-height: 1.25; }
+.guide p { flex: 1; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.guide__more { margin-top: .6rem; font: 600 11px var(--font-label); letter-spacing: .2em; text-transform: uppercase; color: #9a6a2c; }
+.guide__more span { display: inline-block; transition: transform .4s var(--ease); }
+.guide:hover .guide__more span { transform: translateX(4px); }
+@media (max-width: 700px) {
+  .guides { grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .guide { padding: 0; }
+  .guide__body { padding: 1.5rem 1rem 1rem; }
+  .guide--photo .guide__ico { width: 38px; height: 38px; top: -19px; left: 1rem; }
+  .guide h3 { font-size: 1.02rem; }
+  .guide p { font-size: 13.5px; }
+}

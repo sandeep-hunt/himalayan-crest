@@ -80,14 +80,24 @@ class ContentSeeder extends Seeder
                 ['Trekking Permits', 'section', 'prepare', null, 'Quick Links'], ['View All Treks', 'filter', 'all', null, 'Quick Links', true],
             ]],
             ['Peak Climbing', 'header', 'peaks', [
+                ['Lobuche East', 'plan', "I'm interested in climbing Lobuche East.", '6,119 m · Ask our team'],
                 ['All peak climbs', 'filter', 'peak'], ['Bigger expeditions', 'chat', 'expeditions', 'Ask our team'],
             ]],
-            ['Tours', 'header', 'list', [
-                ['Kathmandu Heritage Tour', 'plan', "I'm interested in the Kathmandu Heritage Tour.", 'Temples, stupas and old Durbar squares'],
-                ['Pokhara Lakeside Escape', 'plan', "I'm interested in a Pokhara lakeside tour.", 'Lakes, sunrise views and paragliding'],
-                ['Chitwan Jungle Safari', 'plan', "I'm interested in a Chitwan jungle safari.", 'Rhinos, elephants and river trips'],
-                ['Lumbini Pilgrimage', 'plan', "I'm interested in a Lumbini tour.", 'Birthplace of the Buddha'],
-                ['Cultural treks', 'filter', 'cultural', 'Mustang, Langtang and more'],
+            ['Tours', 'header', 'mega', [
+                ['Kathmandu Heritage Tour', 'plan', "I'm interested in the Kathmandu Heritage Tour.", 'Temples, stupas and old Durbar squares', 'Tours'],
+                ['Pokhara Lakeside Escape', 'plan', "I'm interested in a Pokhara lakeside tour.", 'Lakes, sunrise views and paragliding', 'Tours'],
+                ['Chitwan Jungle Safari', 'plan', "I'm interested in a Chitwan jungle safari.", 'Rhinos, elephants and river trips', 'Tours'],
+                ['Lumbini Pilgrimage', 'plan', "I'm interested in a Lumbini tour.", 'Birthplace of the Buddha', 'Tours'],
+                // Adventure on Wheels (the itineraries follow; until then each opens the enquiry form)
+                ['Upper Mustang / Lo Manthang Motorcycle Expedition', 'plan', "I'm interested in the Upper Mustang / Lo Manthang Motorcycle Expedition (motorcycle tour).", 'Mustang Region', 'Adventure on 2 Wheels'],
+                ['Manang Valley and Tilicho Lake Ride', 'plan', "I'm interested in the Manang Valley and Tilicho Lake Ride (motorcycle tour).", 'Annapurna & Manang Region', 'Adventure on 2 Wheels'],
+                ['Rara Lake Motorcycle Expedition', 'plan', "I'm interested in the Rara Lake Motorcycle Expedition (motorcycle tour).", 'Karnali Region', 'Adventure on 2 Wheels'],
+                ['Kathmandu, Bandipur, Pokhara and Chitwan Grand Ride', 'plan', "I'm interested in the Kathmandu, Bandipur, Pokhara and Chitwan Grand Ride (motorcycle tour).", 'Central Nepal', 'Adventure on 2 Wheels'],
+                ['Kathmandu Heritage Tour', 'plan', "I'm interested in the Kathmandu Heritage Tour (jeep tour).", null, 'Adventure on 4 Wheels'],
+                ['Upper Mustang / Lo Manthang Jeep Expedition', 'plan', "I'm interested in the Upper Mustang / Lo Manthang Jeep Expedition (jeep tour).", 'Mustang Region', 'Adventure on 4 Wheels'],
+                ['Manang Valley and Tilicho Lake Drive', 'plan', "I'm interested in the Manang Valley and Tilicho Lake Drive (jeep tour).", 'Annapurna & Manang Region', 'Adventure on 4 Wheels'],
+                ['Rara Lake Jeep Expedition', 'plan', "I'm interested in the Rara Lake Jeep Expedition (jeep tour).", 'Karnali Region', 'Adventure on 4 Wheels'],
+                ['Kathmandu, Bandipur, Pokhara and Chitwan Grand Drive', 'plan', "I'm interested in the Kathmandu, Bandipur, Pokhara and Chitwan Grand Drive (jeep tour).", 'Central Nepal', 'Adventure on 4 Wheels'],
             ]],
             ['Fixed Departures', 'header', 'departures', [
                 ['See all dates & seats', 'chat', 'availability', 'Ask the assistant'],
@@ -195,6 +205,14 @@ class ContentSeeder extends Seeder
                     ['image' => $this->img('gokyo-lake.jpg'), 'caption' => $e('Gokyo Lakes')],
                 ],
             ],
+            'intro' => [
+                'title' => $e('More Than Reaching a Destination.'),
+                'text' => $e("Created with a vision to bring the world closer to the Himalayas, through journeys built on trust, local expertise, and a genuine passion for exploration.
+
+Born in Nepal, Crest Himalaya was founded to offer travelers a more meaningful way to discover the mountains — combining professional guidance, authentic local experiences, and responsible travel.
+
+We aspire to become a name travelers trust when they think of exploring Nepal, making every journey as rewarding as the destination itself."),
+            ],
             'find' => ['eyebrow' => $e('Find your next adventure'), 'title' => $e('Find Your Himalayan Journey')],
             'treks' => ['eyebrow' => $e('Signature treks'), 'title' => $e('Featured Himalayan Treks')],
             'craft' => [
@@ -235,7 +253,7 @@ class ContentSeeder extends Seeder
                     ['title' => $e('After the Trek'), 'items' => $e(['Kathmandu airport transfer', 'Trip certificate & memories', 'Feedback & future planning', 'Lifetime discount for returning guests'])],
                 ],
             ],
-            'stories' => ['eyebrow' => $e('Traveler Stories'), 'image' => $this->img('abc-sunset.jpg')],
+            'stories' => ['eyebrow' => $e('Traveler Stories')],
             'prepare' => ['eyebrow' => $e('Prepare'), 'title' => $e('Before You Trek')],
             'blog' => ['eyebrow' => $e('From our blog'), 'title' => $e('Stories from the Himalayas')],
             'videos' => ['eyebrow' => $e('Videos & reels'), 'title' => $e('See the trail before you walk it.')],
@@ -245,7 +263,6 @@ class ContentSeeder extends Seeder
                 'lede' => $e("Can't find your answer? Message us on WhatsApp and a trek planner will reply, usually within a few hours."),
             ],
             'closing' => [
-                'eyebrow' => $e('Start here'),
                 'title' => $e('Ready to Go Beyond the Trails?'),
                 'lede' => $e("Tell us what kind of Himalayan journey you're dreaming of. We'll help you make it happen."),
                 'image' => $this->img('ebc-trekkers.jpg'),
@@ -288,7 +305,7 @@ class ContentSeeder extends Seeder
                 'A drive, not a flight, into a glacier valley of Tamang culture, yak pastures and the Kyanjin Gompa.',
                 ['No domestic flight needed', 'Tserko Ri summit at 4,984 m', 'Tamang heritage and cheese factory'],
                 ['Day 1: Arrive Kathmandu', 'Day 2: Drive to Syabrubesi', 'Days 3 to 5: Lama Hotel, Langtang, Kyanjin', 'Day 6: Tserko Ri sunrise', 'Days 7 to 8: Descend to Syabrubesi', 'Days 9 to 10: Kathmandu, departure'], false],
-            ['island', 'Island Peak Climb', 'peak', '', 'Everest region', 'Challenging', 16, 6189, 'Strenuous', 2450, 'island-peak.jpg', 'Khumbu', 'Lukla', 'Apr to May, Oct to Nov', [4, 5, 10, 11], [],
+            ['island', 'Island Peak (Imja Tse) Climb', 'peak', '', 'Everest region', 'Challenging', 16, 6189, 'Strenuous', 2450, 'island-peak.jpg', 'Khumbu', 'Lukla', 'Apr to May, Oct to Nov', [4, 5, 10, 11], [],
                 'Everest Base Camp plus a real summit. Fixed ropes, a short ladder and a summit ridge above the Imja glacier.',
                 ['Combines EBC and a 6,000 m summit', 'Rope and crampon training with guides', '1 guide to 2 climbers on summit day'],
                 ['Day 1: Arrive Kathmandu', 'Days 2 to 7: Lukla to Dingboche with acclimatisation', 'Days 8 to 10: Lobuche, Base Camp, Kala Patthar', 'Days 11 to 12: Chhukung, climb training', 'Day 13: Summit day', 'Days 14 to 16: Descend, fly out'], false],
@@ -312,7 +329,7 @@ class ContentSeeder extends Seeder
                 'name' => $this->en($t[1]), 'category' => $t[2], 'badge' => $this->en($t[3]), 'area' => $this->en($t[4]),
                 'difficulty' => $this->en($t[5]), 'days' => $t[6], 'max_altitude' => $t[7], 'grade' => $this->en($t[8]),
                 'price' => $t[9], 'image' => $this->img($t[10]), 'region' => $this->en($t[11]), 'start_point' => $this->en($t[12]),
-                'season' => $this->en($t[13]), 'months' => $t[14], 'tags' => $t[15], 'summary' => $this->en($t[16]),
+                'season' => $this->en($t[13]), 'group_size' => $this->en('1-15'), 'accommodation' => $this->en('Teahouses/ Hotel'), 'months' => $t[14], 'tags' => $t[15], 'summary' => $this->en($t[16]),
                 'highlights' => $this->en($t[17]), 'itinerary' => $this->days($t[18]), 'exclusions' => $this->en($exclusions),
                 'gallery' => [], 'is_featured' => $t[19], 'sort_order' => $i + 1, 'is_published' => true,
             ]);
@@ -400,8 +417,12 @@ class ContentSeeder extends Seeder
             ['money-and-sim', 'card', 'Money & SIM Cards', 'Practical info for your arrival.',
                 'ATMs are easy to find in Kathmandu and Pokhara but rare on the trail, so carry Nepali rupees in cash for the trek. Local SIM cards with data are available at the airport with your passport.'],
         ];
+        // a matching photo for each "Before You Trek" card
+        $photos = ['nepal-visa' => 'prayer-flags.jpg', 'best-time-to-trek' => 'gokyo-valley.jpg', 'packing-list' => 'ebc-trekkers.jpg', 'altitude' => 'mera-sunrise.jpg',
+            'travel-insurance' => 'langtang.jpg', 'trekking-permits' => 'mustang.jpg', 'getting-to-nepal' => 'poon-hill.jpg', 'money-and-sim' => 'namche.jpg'];
         foreach ($rows as $i => [$slug, $icon, $title, $summary, $content]) {
-            Guide::create(['slug' => $slug, 'icon' => $icon, 'title' => $this->en($title), 'summary' => $this->en($summary), 'content' => $this->en($content), 'sort_order' => $i + 1]);
+            Guide::create(['slug' => $slug, 'icon' => $icon, 'title' => $this->en($title), 'summary' => $this->en($summary), 'content' => $this->en($content), 'sort_order' => $i + 1,
+                'image' => isset($photos[$slug]) ? $this->img($photos[$slug]) : null]);
         }
     }
 

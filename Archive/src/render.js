@@ -87,6 +87,12 @@ function renderLanguageSwitch() {
 
 function renderTextHooks() {
   $$("[data-s]").forEach((el) => { const v = sec(el.dataset.s); if (typeof v === "string") el.textContent = v; });
+  // text with paragraphs (a blank line between paragraphs)
+  $$("[data-s-paras]").forEach((el) => {
+    const v = sec(el.dataset.sParas);
+    if (typeof v !== "string" || !v.trim()) return;
+    el.innerHTML = v.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean).map((p) => `<p>${esc(p).replace(/\n/g, "<br />")}</p>`).join("");
+  });
   $$("[data-s-src]").forEach((el) => { const v = sec(el.dataset.sSrc); if (v) el.src = img(v); });
   $$("[data-s-bg]").forEach((el) => { const v = sec(el.dataset.sBg); if (v) el.style.backgroundImage = `url('${img(v)}')`; });
 }
