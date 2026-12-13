@@ -80,6 +80,8 @@ return [
                 ['name' => 'area', 'label' => 'Area label (on the card)', 'type' => 'text', 'tr' => true, 'half' => true, 'help' => 'e.g. "Everest region".'],
                 ['name' => 'region', 'label' => 'Region', 'type' => 'text', 'tr' => true, 'half' => true, 'help' => 'e.g. "Khumbu". The English value is used by the "By Region" menu.'],
                 ['name' => 'start_point', 'label' => 'Starts in', 'type' => 'text', 'tr' => true, 'half' => true, 'help' => 'e.g. "Lukla".'],
+                ['name' => 'group_size', 'label' => 'Group size', 'type' => 'text', 'tr' => true, 'half' => true, 'help' => 'Shown in the trek details, e.g. "1-15".'],
+                ['name' => 'accommodation', 'label' => 'Accommodation', 'type' => 'text', 'tr' => true, 'half' => true, 'help' => 'Shown in the trek details, e.g. "Teahouses/ Hotel".'],
                 ['name' => 'months', 'label' => 'Best months (used by the chatbot trek finder)', 'type' => 'multicheck', 'options' => $months],
                 ['name' => 'tags', 'label' => 'Experience tags (menu filters)', 'type' => 'multicheck', 'options' => ['classic' => 'Classic', 'remote' => 'Remote', 'family' => 'Family']],
 
@@ -321,6 +323,10 @@ return [
             'hero.photo_aria' => 'One slideshow dot (read by screen readers)',
             'hero.values_aria' => 'Value badges (read by screen readers)',
         ]],
+        'intro' => ['label' => 'Company Intro (More Than Reaching a Destination)', 'note' => 'Shown on a plain white background between the hero and "Find Your Himalayan Journey".', 'fields' => [
+            ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
+            ['name' => 'text', 'label' => 'Text', 'type' => 'textarea', 'tr' => true, 'help' => 'Leave an empty line between paragraphs. The first paragraph is shown a little larger.'],
+        ]],
         'find' => ['label' => 'Find Your Journey', 'note' => 'The 4 cards, their texts and their "Explore →" buttons are edited in [Journey Categories](admin/content/categories).', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
             ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
@@ -358,6 +364,7 @@ return [
             ['name' => 'image', 'label' => 'Image', 'type' => 'image'],
             ['name' => 'stat_value', 'label' => 'Stat value', 'type' => 'text'],
             ['name' => 'stat_label', 'label' => 'Stat label', 'type' => 'text', 'tr' => true],
+            ['name' => 'band_image', 'label' => 'Faded mountain photo below this section (before Why Crest Himalaya)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
         ]],
         'why' => ['label' => 'Why Crest Himalaya', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
@@ -365,19 +372,12 @@ return [
             ['name' => 'title_em', 'label' => 'Heading (italic part)', 'type' => 'text', 'tr' => true],
             ['name' => 'lede', 'label' => 'Text', 'type' => 'textarea', 'tr' => true],
             ['name' => 'image', 'label' => 'Quote photo', 'type' => 'image'],
-            ['name' => 'band_image', 'label' => 'Faded photo below the cards (between Why and the Team)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
             ['name' => 'quote', 'label' => 'Founder quote', 'type' => 'textarea', 'tr' => true],
             ['name' => 'quote_by', 'label' => 'Quote by', 'type' => 'text', 'tr' => true],
             ['name' => 'items', 'label' => 'Reasons', 'type' => 'group', 'count' => 4, 'fields' => [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'tr' => true],
                 ['name' => 'text', 'label' => 'Text', 'type' => 'textarea', 'tr' => true],
             ]],
-        ]],
-        'team' => ['label' => 'Team (heading)', 'note' => 'The team members are edited in [Team Members](admin/content/team).', 'fields' => [
-            ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
-            ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
-        ], 'buttons' => [
-            'team.all' => 'Button: show the full team',
         ]],
         'support' => ['label' => 'Journey Support', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
@@ -387,18 +387,13 @@ return [
                 ['name' => 'title', 'label' => 'Title', 'type' => 'text', 'tr' => true],
                 ['name' => 'items', 'label' => 'Items (one per line)', 'type' => 'lines', 'tr' => true],
             ]],
-            ['name' => 'band_image', 'label' => 'Faded photo below the cards (before Traveler Stories)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
         ]],
-        'stories' => ['label' => 'Traveler Stories (heading)', 'note' => 'The stories themselves are edited in [Traveler Stories](admin/content/reviews). The TripAdvisor and Google links are in [Settings → Social Links](admin/settings/social).', 'fields' => [
+        'team' => ['label' => 'Team (heading)', 'note' => 'The team members are edited in [Team Members](admin/content/team).', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
-            ['name' => 'image', 'label' => 'Background photo', 'type' => 'image'],
+            ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
+            ['name' => 'band_image', 'label' => 'Faded mountain photo below the team (before Before You Trek)', 'type' => 'image', 'help' => 'Shown in soft black and white, fading into the page. A wide photo of snowy peaks works best.'],
         ], 'buttons' => [
-            'stories.tripadvisor' => 'Button: TripAdvisor',
-            'stories.google' => 'Button: Google Reviews',
-            'stories.sample' => 'Tag on sample reviews',
-            'stories.prev' => 'Arrow: previous story (read by screen readers)',
-            'stories.next' => 'Arrow: next story (read by screen readers)',
-            'stories.dot_aria' => 'Dots under the stories (read by screen readers)',
+            'team.all' => 'Button: show the full team',
         ]],
         'prepare' => ['label' => 'Travel Guide (heading)', 'note' => 'The guides are edited in [Travel Guides](admin/content/guides).', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
@@ -406,6 +401,16 @@ return [
         ], 'buttons' => [
             'prepare.all' => 'Button: show all guides',
             'prepare.read' => 'Guide card: link text',
+        ]],
+        'stories' => ['label' => 'Traveler Stories (heading)', 'note' => 'The stories themselves are edited in [Traveler Stories](admin/content/reviews). The TripAdvisor and Google links are in [Settings → Social Links](admin/settings/social).', 'fields' => [
+            ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
+        ], 'buttons' => [
+            'stories.tripadvisor' => 'Button: TripAdvisor',
+            'stories.google' => 'Button: Google Reviews',
+            'stories.sample' => 'Tag on sample reviews',
+            'stories.prev' => 'Arrow: previous story (read by screen readers)',
+            'stories.next' => 'Arrow: next story (read by screen readers)',
+            'stories.dot_aria' => 'Dots under the stories (read by screen readers)',
         ]],
         'blog' => ['label' => 'Articles (heading)', 'note' => 'The articles are edited in [Articles / Blog](admin/content/posts).', 'fields' => [
             ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
@@ -429,8 +434,7 @@ return [
         ], 'buttons' => [
             'faq.whatsapp' => 'Button: ask on WhatsApp',
         ]],
-        'closing' => ['label' => 'Closing call to action', 'settings' => ['phone', 'whatsapp', 'email', 'address'], 'fields' => [
-            ['name' => 'eyebrow', 'label' => 'Small heading', 'type' => 'text', 'tr' => true],
+        'closing' => ['label' => 'Closing call to action', 'note' => 'The Crest Himalaya logo is shown above the heading; the logo text is in [Settings → Company](admin/settings/company).', 'settings' => ['phone', 'whatsapp', 'email', 'address'], 'fields' => [
             ['name' => 'title', 'label' => 'Heading', 'type' => 'text', 'tr' => true],
             ['name' => 'lede', 'label' => 'Text', 'type' => 'textarea', 'tr' => true],
             ['name' => 'image', 'label' => 'Background photo', 'type' => 'image'],
@@ -495,6 +499,8 @@ return [
             'trek.days_lower' => 'Word after the number of days',
             'trek.max_altitude' => 'Label: max altitude',
             'trek.difficulty' => 'Label: difficulty',
+            'trek.group_size' => 'Label: group size',
+            'trek.accommodation' => 'Label: accommodation',
             'trek.price' => 'Label: price',
             'trek.best_months' => 'Label: best months',
             'trek.grade' => 'Label: grade',

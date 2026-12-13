@@ -84,6 +84,8 @@ return [
         'trek.days_lower' => 'days',
         'trek.max_altitude' => 'Max altitude',
         'trek.difficulty' => 'Difficulty',
+        'trek.group_size' => 'Group size',
+        'trek.accommodation' => 'Accommodation',
         'trek.price' => 'Price from',
         'trek.best_months' => 'Best months',
         'trek.departures' => 'Fixed group departures',

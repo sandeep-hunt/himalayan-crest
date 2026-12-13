@@ -52,7 +52,7 @@ export function initChat(api) {
     </button>
     <section class="chat" id="chat" lang="en" dir="ltr" role="dialog" aria-modal="false" aria-labelledby="chat-title" hidden>
       <header class="chat__head">
-        <svg class="chat__mark" viewBox="0 0 100 110" aria-hidden="true"><use href="#logo-mark" /></svg>
+        <svg class="chat__mark" viewBox="0 0 100 120" aria-hidden="true"><use href="#logo-mark" /></svg>
         <div><h2 id="chat-title">${H("title", "Crest Himalaya Assistant")}</h2><p><i aria-hidden="true"></i>${INFO.phone
           ? `<a class="chat__phone" href="tel:${esc(String(INFO.phone).replace(/[^0-9+]/g, ""))}">${H("status", "Online · {phone}", { phone: INFO.phone })}</a>`
           : H("status", "Online · {phone}", { phone: "" }).replace(/\s*·\s*$/, "")}</p></div>
