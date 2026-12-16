@@ -96,7 +96,7 @@
         @endif
       @endif
       @if ($type === 'markdown')
-        <p class="help">Formatting: blank line between paragraphs · <code>## Heading</code> · <code>- list item</code> · <code>**bold**</code> · <code>[link text](https://...)</code></p>
+        <p class="help">Formatting: <code>## Heading</code> (or a short title line, or a line ending in <code>:</code>) · bullets <code>- item</code> or <code>• item</code> (indent or <code>o</code> for sub-points) · numbering <code>1. item</code> / <code>a. item</code> · <code>**bold**</code> · <code>Label: text</code> shows the label in bold · <code>[link text](https://...)</code>. Text pasted from Word keeps its bullets and numbering.</p>
       @endif
       @break
 

@@ -107,16 +107,95 @@ export async function fetchDoc(type, slug) {
   return (await res.json()).data;
 }
 
-/** Minimal, safe Markdown for articles and guides: ## headings, - lists, **bold**, [links](https://...). HTML is escaped. */
+/**
+ * Safe, forgiving formatting for articles and travel guides. HTML is always escaped.
+ * Understands Markdown and text pasted from Word:
+ *   headings  "## Title", a line that is all **bold**, a line ending in ":", or a short stand-alone title line
+ *   bullets   - * + • ● ▪ ◦ ○ and Word's pasted symbol bullets; sub-points ("o", ◦, ▪ or indented) are nested
+ *   numbers   "1." "1)" "a." "a)" "ii." -> numbered lists (keeps the starting number)
+ *   inline    **bold**, *italic*, [link text](https://...), and a short "Label:" at the start of a line is bolded
+ */
+const MD_BULLET = /^([ \t]*)([-*+•●▪■◦○‣·⁃]|o(?=[ \t]))[ \t]+(.*)$/;
+const MD_NUM = /^([ \t]*)(\d{1,3}|[a-zA-Z]|ii|iii|iv|vi|vii|viii|ix|x)[.)][ \t]+(.*)$/;
+const MD_SUB = new Set(["o", "◦", "○", "▪", "", "", "·"]);
 export function md(text) {
   const inline = (s) => esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g, "$1<em>$2</em>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  // text typed in the admin uses Windows line breaks (\r\n); normalise them first
-  return String(text || "").replace(/\r\n?/g, "\n").trim().split(/\n\s*\n/).map((block) => {
-    const lines = block.split("\n");
-    if (/^#{1,3}\s/.test(lines[0])) return `<h4>${inline(lines[0].replace(/^#+\s*/, ""))}</h4>` + (lines.length > 1 ? md(lines.slice(1).join("\n")) : "");
-    if (lines.every((l) => /^\s*[-*]\s+/.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.replace(/^\s*[-*]\s+/, ""))}</li>`).join("")}</ul>`;
-    return `<p>${lines.map(inline).join("<br />")}</p>`;
-  }).join("");
+  // "Spring: warm days" -> bold label (short label, not a link or a time)
+  const labelled = (s) => {
+    const m = s.match(/^([^:*/\[\]]{2,40}?):[ \t]+(\S.*)$/);
+    return m && !/\d$/.test(m[1]) ? `<strong>${inline(m[1])}:</strong> ${inline(m[2])}` : inline(s);
+  };
+  const indentOf = (s) => s.replace(/\t/g, "    ").length;
+  // text typed in the admin uses Windows line breaks (\r\n) and Word pastes non-breaking spaces; normalise first
+  const lines = String(text || "").replace(/\r\n?/g, "\n").replace(/ /g, " ").trim().split("\n");
+  const blank = (i) => i < 0 || i >= lines.length || !lines[i].trim();
+  const nextLine = (i) => { let j = i + 1; while (j < lines.length && !lines[j].trim()) j++; return j < lines.length ? lines[j] : ""; };
+  const nextIsList = (i) => { const n = nextLine(i); return !!n && (MD_BULLET.test(n) || MD_NUM.test(n)); };
+  // a short title line: followed by a list, or by a longer sentence (Word pastes often have no blank lines)
+  const isTitleBefore = (i) => {
+    if (nextIsList(i)) return true;
+    const next = nextLine(i).trim();
+    return !!next && /[.!?…:)]$/.test(next) && next.length > lines[i].trim().length + 15;
+  };
+  const out = [];
+  let list = null; // { tag, attrs, items:[{html, subs:[]}], indent, marker }
+  const closeList = () => {
+    if (!list) return;
+    const sub = (s) => `<${s.tag}${s.attrs}>${s.items.map((x) => `<li>${x}</li>`).join("")}</${s.tag}>`;
+    out.push(`<${list.tag}${list.attrs}>${list.items.map((it) => `<li>${it.html}${it.subs.map(sub).join("")}</li>`).join("")}</${list.tag}>`);
+    list = null;
+  };
+  const olAttrs = (n) => {
+    if (/^\d+$/.test(n)) return n === "1" ? "" : ` start="${Number(n)}"`;
+    if (/^(ii|iii|iv|vi|vii|viii|ix|x)$/.test(n)) return ` type="i"`;
+    return /[A-Z]/.test(n) ? ` type="A"` : ` type="a"`;
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const line = raw.trim();
+    if (!line) continue; // blank lines only separate things
+
+    const b = raw.match(MD_BULLET);
+    const n = !b && raw.match(MD_NUM);
+    if (b || n) {
+      const [, ind, mark, body] = b || n;
+      const tag = b ? "ul" : "ol";
+      const html = labelled(body.trim());
+      const tight = !blank(i - 1); // no blank line before: still the same list
+      const isSub = list && (indentOf(ind) > list.indent
+        || (tight && b && list.tag === "ul" && mark !== list.marker && MD_SUB.has(mark))       // Word "o" sub-bullets
+        || (tight && n && list.tag === "ol" && /^[a-z]$/i.test(mark) && /^\d/.test(list.marker))); // 1. … a. …
+      if (isSub && list.items.length) {
+        const parent = list.items[list.items.length - 1];
+        let s = parent.subs[parent.subs.length - 1];
+        if (!s || s.tag !== tag) { s = { tag, attrs: tag === "ol" ? olAttrs(mark) : "", items: [] }; parent.subs.push(s); }
+        s.items.push(html);
+        continue;
+      }
+      if (list && list.tag !== tag) closeList();
+      if (!list) list = { tag, attrs: tag === "ol" ? olAttrs(mark) : "", items: [], indent: indentOf(ind), marker: mark };
+      list.items.push({ html, subs: [] });
+      continue;
+    }
+
+    // an indented line straight after a list item continues that item
+    if (list && !blank(i - 1) && /^[ \t]{2,}/.test(raw)) { list.items[list.items.length - 1].html += " " + inline(line); continue; }
+    closeList();
+
+    // headings
+    let h = null;
+    if (/^#{1,6}\s/.test(line)) h = line.replace(/^#+\s*/, "");
+    else if (/^\*\*[^*]+\*\*:?$/.test(line)) h = line.replace(/:$/, "").replace(/^\*\*(.*)\*\*$/, "$1").replace(/:$/, "");
+    else if (line.length <= 80 && /:$/.test(line) && !/^https?:/i.test(line)) h = line.replace(/:$/, "");
+    else if (line.length <= 60 && !/[.!?,;…]$/.test(line) && /^[\p{Lu}\d]/u.test(line) && i < lines.length - 1 && isTitleBefore(i)) h = line;
+    if (h !== null) { out.push(`<h4>${inline(h)}</h4>`); continue; }
+
+    out.push(`<p>${labelled(line)}</p>`);
+  }
+  closeList();
+  return out.join("");
 }
